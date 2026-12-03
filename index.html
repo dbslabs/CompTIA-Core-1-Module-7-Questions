@@ -1,0 +1,2684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClassPulse Quiz - CompTIA Core 1 Module 7 (35 Questions)</title>
+
+  <!-- Load Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Load Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    /* High-visibility focus outline for keyboard and screen-reader navigation */
+    *:focus-visible {
+      outline: 3px solid #4f46e5;
+      outline-offset: 2px;
+    }
+
+    /* Screen-reader-only utility */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Projector mode font scaling */
+    body.projector-mode .projector-question-text {
+      font-size: 1.65rem;
+      line-height: 2.25rem;
+    }
+
+    body.projector-mode .projector-option-text {
+      font-size: 1.25rem;
+      line-height: 1.8rem;
+    }
+
+    body.projector-mode .projector-explanation-text {
+      font-size: 1.15rem;
+      line-height: 1.8rem;
+    }
+
+    /* Option card interactive states */
+    .option-card {
+      transition: transform 120ms ease, background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+    }
+
+    .option-card:hover {
+      transform: translateY(-1px);
+    }
+
+    .option-card:active {
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Skip to Main Quiz Content Link -->
+  <a
+    href="#main-content"
+    id="skip-to-main"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-indigo-700 focus:text-white focus:px-4 focus:py-2.5 focus:rounded-xl focus:font-semibold focus:shadow-lg"
+  >
+    Skip to main quiz content
+  </a>
+
+  <!-- Screen-Reader-Only Polite & Assertive Live Regions -->
+  <div id="sr-polite" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <div id="sr-assertive" role="alert" class="sr-only" aria-live="assertive" aria-atomic="true"></div>
+
+  <!-- Top Application Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div class="flex items-start sm:items-center gap-3.5">
+        <div class="w-11 h-11 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm" aria-hidden="true">
+          <i class="fa-solid fa-network-wired text-lg"></i>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
+              ClassPulse Quiz - CompTIA Core 1 Module 7 (35 Questions)
+            </h1>
+            <span class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
+              <i class="fa-solid fa-universal-access" aria-hidden="true"></i>
+              A11y Classroom Edition
+            </span>
+          </div>
+          <p class="text-sm text-slate-600 mt-0.5">
+            Network Services, ICS/SCADA/IoT, Security Appliances &amp; Connectivity Troubleshooting &bull; 35 Preloaded Questions
+          </p>
+        </div>
+      </div>
+
+      <!-- Header Utility Controls -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button
+          type="button"
+          id="projector-toggle-btn"
+          aria-pressed="false"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 transition cursor-pointer"
+        >
+          <i class="fa-solid fa-display text-indigo-600" aria-hidden="true"></i>
+          <span>Projector Size: <strong id="projector-status-label">Standard</strong></span>
+        </button>
+
+        <button
+          type="button"
+          id="open-manage-modal-btn"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs transition cursor-pointer"
+        >
+          <i class="fa-solid fa-sliders" aria-hidden="true"></i>
+          <span>Manage / Import</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Live Progress & Score Bar -->
+    <div class="bg-slate-50 border-t border-slate-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3 text-sm">
+        <div class="flex flex-wrap items-center gap-4">
+          <span id="progress-counter" class="font-semibold text-slate-800">
+            Question 1 of 35
+          </span>
+          <span id="score-counter" class="inline-flex items-center gap-1.5 font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
+            <i class="fa-solid fa-check-circle" aria-hidden="true"></i>
+            <span>Score: 0 / 0 checked (0%)</span>
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2 text-xs text-slate-600">
+          <span id="answered-tally" class="font-medium">0 / 35 answered</span>
+          <div class="w-28 sm:w-40 h-2 bg-slate-200 rounded-full overflow-hidden" aria-hidden="true">
+            <div id="progress-bar-fill" class="h-full bg-indigo-600 transition-all duration-300" style="width: 2.86%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Quiz Content -->
+  <main id="main-content" tabindex="-1" class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+    <!-- Status / Action Toast Banner -->
+    <div id="status-banner" role="status" aria-live="polite" class="hidden rounded-xl border px-4 py-3 text-sm font-medium flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <i id="status-banner-icon" class="fa-solid fa-circle-info" aria-hidden="true"></i>
+        <span id="status-banner-text"></span>
+      </div>
+      <button
+        type="button"
+        id="dismiss-banner-btn"
+        aria-label="Dismiss notification"
+        class="text-slate-500 hover:text-slate-800 p-1 rounded-lg cursor-pointer"
+      >
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <!-- Active Question Card -->
+    <section
+      id="question-region"
+      tabindex="-1"
+      aria-labelledby="question-heading"
+      class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-8 space-y-6"
+    >
+      <!-- Question Header Metadata -->
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="question-badge" class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-indigo-100 text-indigo-800">
+            Question 1 of 35
+          </span>
+          <span id="selection-mode-badge" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
+            Single Choice
+          </span>
+          <span id="multi-select-counter" class="hidden inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
+            0 selected
+          </span>
+        </div>
+
+        <!-- Quick Speech & Audio Readout Buttons -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            id="read-question-btn"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 transition cursor-pointer"
+            title="Re-read question and options (Shortcut: R or Alt+Q)"
+          >
+            <i class="fa-solid fa-volume-high text-indigo-600" aria-hidden="true"></i>
+            <span>Read Question (R)</span>
+          </button>
+          <button
+            type="button"
+            id="read-explanation-btn"
+            class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 transition cursor-pointer"
+            title="Read correctness and explanation (Shortcut: E or Alt+E)"
+          >
+            <i class="fa-solid fa-book-open text-indigo-700" aria-hidden="true"></i>
+            <span>Read Explanation (E)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Question Stem -->
+      <div>
+        <h2 id="question-heading" class="projector-question-text text-xl sm:text-2xl font-bold text-slate-900 leading-snug">
+          Loading question...
+        </h2>
+        <p id="question-helper-note" class="mt-2 text-sm text-slate-600">
+          Select one option using A–G, 1–7, Arrow keys, or click/tap, then press Enter or click Check Answer.
+        </p>
+      </div>
+
+      <!-- Options Container (dynamically rendered as role="radiogroup" or role="group") -->
+      <div id="options-container" class="space-y-3"></div>
+
+      <!-- Primary Action Bar -->
+      <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            id="prev-btn"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 disabled:opacity-45 disabled:pointer-events-none text-slate-800 border border-slate-300 transition cursor-pointer"
+          >
+            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+            <span>Previous (Alt+P)</span>
+          </button>
+
+          <button
+            type="button"
+            id="clear-selection-btn"
+            class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-medium bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 transition cursor-pointer"
+          >
+            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+            <span>Clear Selection</span>
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            id="check-answer-btn"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition cursor-pointer"
+          >
+            <i class="fa-solid fa-check-double" aria-hidden="true"></i>
+            <span>Check Answer (Enter)</span>
+          </button>
+
+          <button
+            type="button"
+            id="next-btn"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition cursor-pointer"
+          >
+            <span id="next-btn-label">Next Question (Alt+N)</span>
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Post-Check Feedback & Multi-Paragraph Explanation Card -->
+    <section
+      id="feedback-card"
+      tabindex="-1"
+      aria-labelledby="feedback-heading"
+      class="hidden rounded-2xl border-2 p-5 sm:p-8 shadow-sm space-y-4 transition-colors"
+    >
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="flex items-start gap-3.5">
+          <div id="feedback-icon-badge" class="w-11 h-11 rounded-xl flex items-center justify-center text-xl shrink-0 mt-0.5" aria-hidden="true">
+            <i id="feedback-icon" class="fa-solid fa-circle-check"></i>
+          </div>
+          <div>
+            <p id="feedback-status-tag" class="text-xs font-bold uppercase tracking-wider"></p>
+            <h3 id="feedback-heading" class="text-xl font-bold text-slate-900 mt-0.5"></h3>
+            <p id="feedback-correct-summary" class="text-sm font-semibold mt-1"></p>
+          </div>
+        </div>
+      </div>
+
+      <div id="feedback-explanation-body" class="projector-explanation-text space-y-3.5 pt-3 border-t border-slate-200/80 text-slate-800 leading-relaxed text-base"></div>
+    </section>
+
+    <!-- End-of-Quiz Summary Report Card -->
+    <section
+      id="summary-card"
+      tabindex="-1"
+      aria-labelledby="summary-heading"
+      class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6"
+    >
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-200 pb-5">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-100 text-emerald-800">
+            <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+            Session Summary
+          </span>
+          <h2 id="summary-heading" class="text-2xl font-bold text-slate-900 mt-2">
+            CompTIA Core 1 Module 7 (35 Questions) Results
+          </h2>
+          <p id="summary-subtitle" class="text-slate-600 text-sm mt-1"></p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            id="review-first-btn"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition cursor-pointer"
+          >
+            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+            <span>Review Questions</span>
+          </button>
+          <button
+            type="button"
+            id="reset-progress-btn"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 transition cursor-pointer"
+          >
+            <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i>
+            <span>Reset Attempt</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Score Metrics Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-4">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Checked Score</div>
+          <div id="summary-score-value" class="text-2xl font-extrabold text-indigo-700 mt-1">0 / 0</div>
+          <div id="summary-accuracy-value" class="text-sm text-slate-600 mt-0.5">0% accuracy</div>
+        </div>
+
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-4">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Questions Checked</div>
+          <div id="summary-checked-value" class="text-2xl font-extrabold text-slate-900 mt-1">0 of 35</div>
+          <div id="summary-remaining-value" class="text-sm text-slate-600 mt-0.5">35 remaining</div>
+        </div>
+
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-4">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Missed / Needs Review</div>
+          <div id="summary-missed-count" class="text-2xl font-extrabold text-rose-700 mt-1">0</div>
+          <div class="text-sm text-slate-600 mt-0.5">Jump directly below</div>
+        </div>
+      </div>
+
+      <!-- Per-Question Breakdown List -->
+      <div>
+        <h3 class="text-base font-bold text-slate-900 mb-3">Question-by-Question Review</h3>
+        <div id="summary-question-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+      </div>
+    </section>
+
+    <!-- Question Navigator Strip -->
+    <section aria-labelledby="navigator-heading" class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <h2 id="navigator-heading" class="text-sm font-bold uppercase tracking-wider text-slate-700">
+          Question Navigator
+        </h2>
+        <div class="flex flex-wrap items-center gap-3 text-xs text-slate-600">
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-indigo-600 inline-block"></span> Current</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-emerald-500 inline-block"></span> Correct</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-rose-500 inline-block"></span> Incorrect</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-amber-300 inline-block"></span> Answered (Unchecked)</span>
+        </div>
+      </div>
+      <div id="question-nav-buttons" class="grid grid-cols-7 sm:grid-cols-10 md:grid-cols-12 gap-1.5"></div>
+    </section>
+
+    <!-- Study Tip Aside -->
+    <aside aria-label="Study tip" class="bg-indigo-50/70 rounded-2xl border border-indigo-200/80 p-5 text-sm text-indigo-950 flex items-start gap-3">
+      <i class="fa-solid fa-lightbulb text-indigo-600 text-lg mt-0.5 shrink-0" aria-hidden="true"></i>
+      <div>
+        <p class="font-bold">Screen-Reader &amp; Classroom Tip</p>
+        <p class="mt-0.5 text-indigo-900">
+          All 35 CompTIA Core 1 Module 7 questions include full multi-paragraph explanations covering why the right choice applies and why alternative choices differ. Press <kbd class="px-1.5 py-0.5 text-xs font-mono bg-white border border-indigo-200 rounded-sm">Alt+S</kbd> anytime to hear your current score and progress.
+        </p>
+      </div>
+    </aside>
+
+    <!-- Keyboard Shortcuts Landmark Navigation -->
+    <nav aria-label="Keyboard shortcuts" class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
+      <div class="flex items-center gap-2 mb-3">
+        <i class="fa-solid fa-keyboard text-indigo-600" aria-hidden="true"></i>
+        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-800">
+          Keyboard Shortcuts Reference
+        </h2>
+      </div>
+      <dl class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-2.5 text-sm text-slate-700">
+        <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-1.5">
+          <dt>Select / Toggle Option</dt>
+          <dd class="font-mono text-xs font-semibold bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200">A–G or 1–7</dd>
+        </div>
+        <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-1.5">
+          <dt>Move Across Options</dt>
+          <dd class="font-mono text-xs font-semibold bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200">Arrow Keys</dd>
+        </div>
+        <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-1.5">
+          <dt>Toggle Multi-Select</dt>
+          <dd class="font-mono text-xs font-semibold bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200">Space</dd>
+        </div>
+        <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-1.5">
+          <dt>Check / Next Question</dt>
+          <dd class="font-mono text-xs font-semibold bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200">Enter</dd>
+        </div>
+        <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-1.5">
+          <dt>Next / Previous</dt>
+          <dd class="font-mono text-xs font-semibold bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200">Alt+N / Alt+P</dd>
+        </div>
+        <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-1.5">
+          <dt>Read Question / Explanation</dt>
+          <dd class="font-mono text-xs font-semibold bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200">Alt+Q (R) / Alt+E (E)</dd>
+        </div>
+        <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-1.5">
+          <dt>Announce Score &amp; Progress</dt>
+          <dd class="font-mono text-xs font-semibold bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200">Alt+S</dd>
+        </div>
+      </dl>
+    </nav>
+  </main>
+
+  <!-- Manage / Import Modal Dialog -->
+  <div
+    id="manage-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="manage-modal-title"
+    class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-2xs flex items-center justify-center p-4 overflow-y-auto"
+  >
+    <div id="manage-modal-panel" class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between gap-4 bg-slate-50">
+        <div>
+          <h2 id="manage-modal-title" class="text-lg sm:text-xl font-bold text-slate-900">
+            Manage &amp; Import Questions
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+            Bulk import questions, add single questions, or inspect and back up your 35-question bank.
+          </p>
+        </div>
+        <button
+          type="button"
+          id="close-manage-modal-btn"
+          aria-label="Close Manage and Import modal"
+          class="p-2 rounded-xl text-slate-500 hover:text-slate-900 hover:bg-slate-200/70 transition cursor-pointer"
+        >
+          <i class="fa-solid fa-xmark text-lg" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <!-- Modal Tabs -->
+      <div role="tablist" aria-label="Question management sections" class="px-6 pt-3 border-b border-slate-200 flex flex-wrap gap-2 bg-white">
+        <button
+          type="button"
+          role="tab"
+          id="tab-bulk-import"
+          aria-selected="true"
+          aria-controls="panel-bulk-import"
+          class="modal-tab px-4 py-2.5 text-sm font-semibold rounded-t-xl border-b-2 border-indigo-600 text-indigo-700 bg-indigo-50/50 cursor-pointer"
+        >
+          <i class="fa-solid fa-file-import mr-1.5" aria-hidden="true"></i>
+          Bulk Import
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-add-single"
+          aria-selected="false"
+          aria-controls="panel-add-single"
+          class="modal-tab px-4 py-2.5 text-sm font-semibold rounded-t-xl border-b-2 border-transparent text-slate-600 hover:text-slate-900 cursor-pointer"
+        >
+          <i class="fa-solid fa-plus-circle mr-1.5" aria-hidden="true"></i>
+          Add Single Question
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-question-list"
+          aria-selected="false"
+          aria-controls="panel-question-list"
+          class="modal-tab px-4 py-2.5 text-sm font-semibold rounded-t-xl border-b-2 border-transparent text-slate-600 hover:text-slate-900 cursor-pointer"
+        >
+          <i class="fa-solid fa-list-check mr-1.5" aria-hidden="true"></i>
+          Question List (<span id="modal-question-count">35</span>)
+        </button>
+      </div>
+
+      <!-- Modal Feedback Message -->
+      <div id="modal-feedback" role="status" aria-live="polite" class="hidden mx-6 mt-4 rounded-xl px-4 py-2.5 text-sm font-medium border"></div>
+
+      <!-- Modal Body -->
+      <div class="p-6 overflow-y-auto space-y-6 flex-1">
+
+        <!-- Tab Panel 1: Bulk Import -->
+        <div id="panel-bulk-import" role="tabpanel" aria-labelledby="tab-bulk-import" class="modal-panel space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p class="text-sm text-slate-700">
+              Paste a JSON array of question objects or text blocks separated by <code class="bg-slate-100 px-1.5 py-0.5 rounded-sm font-mono text-xs">---</code>, or upload a <code class="bg-slate-100 px-1.5 py-0.5 rounded-sm font-mono text-xs">.json</code> / <code class="bg-slate-100 px-1.5 py-0.5 rounded-sm font-mono text-xs">.txt</code> file.
+            </p>
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                id="load-template-btn"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 transition cursor-pointer"
+              >
+                <i class="fa-solid fa-code" aria-hidden="true"></i>
+                <span>Load Format Template</span>
+              </button>
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 transition cursor-pointer">
+                <i class="fa-solid fa-upload" aria-hidden="true"></i>
+                <span>Upload .json / .txt</span>
+                <input type="file" id="bulk-file-input" accept=".json,.txt,text/plain,application/json" class="sr-only" />
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label for="bulk-import-textarea" class="block text-sm font-semibold text-slate-800 mb-1.5">
+              Bulk Import Data (JSON Array or --- Blocks)
+            </label>
+            <textarea
+              id="bulk-import-textarea"
+              rows="10"
+              placeholder="Paste JSON array or --- separated blocks here..."
+              class="w-full rounded-xl border border-slate-300 p-3.5 font-mono text-xs sm:text-sm text-slate-800 focus:border-indigo-500"
+            ></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              id="bulk-append-btn"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition cursor-pointer"
+            >
+              <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+              <span>Append to Existing Questions</span>
+            </button>
+            <button
+              type="button"
+              id="bulk-replace-btn"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white transition cursor-pointer"
+            >
+              <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>
+              <span>Replace All Questions</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Tab Panel 2: Add Single Question -->
+        <div id="panel-add-single" role="tabpanel" aria-labelledby="tab-add-single" class="modal-panel hidden space-y-4">
+          <form id="single-question-form" class="space-y-4">
+            <div>
+              <label for="single-question-text" class="block text-sm font-semibold text-slate-800 mb-1">
+                Question Prompt <span class="text-rose-600">*</span>
+              </label>
+              <textarea
+                id="single-question-text"
+                rows="3"
+                required
+                placeholder="Enter the question text..."
+                class="w-full rounded-xl border border-slate-300 p-3 text-sm text-slate-900"
+              ></textarea>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="opt-a" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Option A <span class="text-rose-600">*</span></label>
+                <input type="text" id="opt-a" required placeholder="Option A text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label for="opt-b" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Option B <span class="text-rose-600">*</span></label>
+                <input type="text" id="opt-b" required placeholder="Option B text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label for="opt-c" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Option C <span class="text-rose-600">*</span></label>
+                <input type="text" id="opt-c" required placeholder="Option C text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label for="opt-d" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Option D <span class="text-rose-600">*</span></label>
+                <input type="text" id="opt-d" required placeholder="Option D text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label for="opt-e" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Option E (Optional)</label>
+                <input type="text" id="opt-e" placeholder="Optional fifth choice" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label for="opt-f" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Option F (Optional)</label>
+                <input type="text" id="opt-f" placeholder="Optional sixth choice" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+              <div class="sm:col-span-2">
+                <label for="opt-g" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Option G (Optional)</label>
+                <input type="text" id="opt-g" placeholder="Optional seventh choice" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+            </div>
+
+            <div>
+              <label for="single-correct-answer" class="block text-sm font-semibold text-slate-800 mb-1">
+                Correct Answer(s) <span class="text-rose-600">*</span>
+              </label>
+              <input
+                type="text"
+                id="single-correct-answer"
+                required
+                placeholder='e.g., B or B, C, D or ["B","C","D"]'
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-mono"
+              />
+              <p class="text-xs text-slate-500 mt-1">
+                Enter a single letter (A–G) for single-select, or comma-separated letters (e.g., <code class="font-mono">B, C, D</code>) / JSON array for multi-select.
+              </p>
+            </div>
+
+            <div>
+              <label for="single-explanation" class="block text-sm font-semibold text-slate-800 mb-1">
+                Explanation (use blank lines for separate paragraphs)
+              </label>
+              <textarea
+                id="single-explanation"
+                rows="5"
+                placeholder="Explain why the correct answer is right and why distractors are incorrect..."
+                class="w-full rounded-xl border border-slate-300 p-3 text-sm text-slate-900"
+              ></textarea>
+            </div>
+
+            <div class="pt-2">
+              <button
+                type="submit"
+                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition cursor-pointer"
+              >
+                <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                <span>Save &amp; Append Question</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Tab Panel 3: Question List & Backup/Reset -->
+        <div id="panel-question-list" role="tabpanel" aria-labelledby="tab-question-list" class="modal-panel hidden space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 border border-slate-200 rounded-xl p-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                id="export-backup-btn"
+                class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition cursor-pointer"
+              >
+                <i class="fa-solid fa-download" aria-hidden="true"></i>
+                <span>Export Backup JSON</span>
+              </button>
+
+              <button
+                type="button"
+                id="request-reset-sample-btn"
+                class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-300 transition cursor-pointer"
+              >
+                <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
+                <span>Reset to 35 Module 7 Questions</span>
+              </button>
+            </div>
+
+            <!-- Inline Confirmation Box (No native browser confirm()) -->
+            <div id="inline-reset-confirm" class="hidden w-full mt-2 pt-3 border-t border-rose-200 flex flex-wrap items-center justify-between gap-3 bg-rose-50/80 p-3 rounded-xl">
+              <span class="text-xs sm:text-sm font-semibold text-rose-900">
+                Restore all 35 CompTIA Core 1 Module 7 questions and clear saved responses?
+              </span>
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  id="confirm-reset-sample-btn"
+                  class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white cursor-pointer"
+                >
+                  Yes, Reset All 35
+                </button>
+                <button
+                  type="button"
+                  id="cancel-reset-sample-btn"
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 cursor-pointer"
+                >
+                  Cancel
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Detailed Question Inspector (when View is clicked) -->
+          <div id="question-inspector-box" class="hidden rounded-xl border border-indigo-200 bg-indigo-50/50 p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <h3 id="inspector-title" class="text-sm font-bold text-indigo-950"></h3>
+              <button
+                type="button"
+                id="close-inspector-btn"
+                class="text-xs font-semibold text-indigo-700 hover:text-indigo-950 underline cursor-pointer"
+              >
+                Close Preview
+              </button>
+            </div>
+            <p id="inspector-question-text" class="text-sm font-semibold text-slate-900"></p>
+            <ul id="inspector-options-list" class="text-xs sm:text-sm text-slate-800 space-y-1 pl-1"></ul>
+            <p id="inspector-correct-label" class="text-xs font-bold text-emerald-800 pt-1"></p>
+            <div id="inspector-explanation-paragraphs" class="text-xs sm:text-sm text-slate-700 space-y-2 pt-2 border-t border-indigo-200/80"></div>
+          </div>
+
+          <!-- Scrollable List of Questions -->
+          <div id="modal-questions-list" class="divide-y divide-slate-200 border border-slate-200 rounded-xl overflow-hidden"></div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-6 py-3.5 border-t border-slate-200 bg-slate-50 flex items-center justify-end">
+        <button
+          type="button"
+          id="done-manage-modal-btn"
+          class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-800 hover:bg-slate-900 text-white transition cursor-pointer"
+        >
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // Storage Keys & Constants
+      // =========================================================================
+      const STORAGE_KEY = 'classpulse_comptia_m7_35q_a11y_v1';
+      const OPTION_LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
+
+      // =========================================================================
+      // Preloaded 35 CompTIA Core 1 Module 7 Questions
+      // =========================================================================
+      const DEFAULT_MODULE_7_QUESTIONS = [
+        {
+          id: 1,
+          question: 'Which of the following statements correctly describes the primary function of database servers?',
+          options: {
+            A: 'Database servers primarily serve as a platform for hosting web applications and static web pages.',
+            B: 'Database servers are mainly used to store, organize, and manage large amounts of structured and unstructured data.',
+            C: 'Database servers are designed to provide secure email communication and manage email storage for users.',
+            D: 'Database servers are primarily used to facilitate file sharing and printing services across a network.'
+          },
+          correct: 'B',
+          explanation: 'Database servers are designed to handle large volumes of data, enabling efficient data retrieval, storage, and manipulation, which is essential for generating reports and making business decisions.\n\nWeb servers handle HTTP requests and serve web content, whereas database servers focus on data storage and management.\n\nProviding secure email communication and managing email storage for users pertains to mail servers, which handle email communication and storage. Database servers, on the other hand, focus on data management and storage.\n\nFile/print servers manage shared access to disk and print resources, while database servers manage data storage and retrieval.'
+        },
+        {
+          id: 2,
+          question: 'A network administrator configures an authentication, authorization, and accounting (AAA) server. Which component in the AAA server setup does not store authentication credentials but acts as a transit to forward data between devices?',
+          options: {
+            A: 'Supplicant',
+            B: 'NAP',
+            C: 'RADIUS',
+            D: 'AAA'
+          },
+          correct: 'B',
+          explanation: 'The network access point (NAP) or network access server (NAS) are appliances, such as switches, access points, and VPN gateways. These do not store authentication credentials but simply act as a transit to forward this data between the AAA server and the supplicant.\n\nThe supplicant is a component of the authentication, authorization, and accounting server and is the device requesting access, such as a user\'s PC or laptop.\n\nRemote Authentication Dial-in User Service (RADIUS) is a protocol that manages remote and wireless authentication infrastructures and implements AAA.\n\nIn an authentication, authorization, and accounting (AAA) configuration, the AAA server is the authentication server positioned within the local network.'
+        },
+        {
+          id: 3,
+          question: 'Which of the following statements about Server Message Block (SMB) accurately describes its current security status and implementation in modern networks?',
+          options: {
+            A: 'SMB1 is the most secure version of the Server Message Block protocol and is enabled by default on all current Windows versions.',
+            B: 'SMB3 is the current version of the Server Message Block protocol and is considered secure, while SMB1 has serious security vulnerabilities and is disabled by default on current Windows versions.',
+            C: 'SMB2 is the latest version of the Server Message Block protocol and is primarily used for file sharing on UNIX-based systems.',
+            D: 'SMB is only used for printer sharing on Windows networks and does not support file sharing functionalities.'
+          },
+          correct: 'B',
+          explanation: 'SMB3 is the current version and is secure, whereas SMB1 has vulnerabilities and is disabled by default on modern Windows systems.\n\nSMB1 is not the most secure version; it has serious security vulnerabilities and is disabled by default on current Windows versions.\n\nSMB2 is not the latest version; SMB3 is. Additionally, SMB is primarily used for file and printer sharing on Windows networks, not specifically on UNIX-based systems.\n\nSMB is used for both file and printer sharing on Windows networks, not exclusively for printer sharing.'
+        },
+        {
+          id: 4,
+          question: 'You are a network administrator tasked with securing your company\'s website to ensure that all data exchanged between your clients and the server is encrypted. You need to implement a protocol that will provide this security by encrypting the data and verifying the server\'s identity. Which of the following actions should you take to achieve this goal?',
+          options: {
+            A: 'Configure the website to use HTTP and ensure all data is transmitted over port 80.',
+            B: 'Install a digital certificate from a trusted Certificate Authority (CA) on the web server and configure the website to use HTTPS.',
+            C: 'Set up the website to use FTP for data transmission and ensure that it operates over port 21.',
+            D: 'Enable NetBIOS over TCP/IP on the web server to allow secure data transmission.'
+          },
+          correct: 'B',
+          explanation: 'By installing a digital certificate and configuring the website to use HTTPS, you ensure that data is encrypted and the server\'s identity is verified, providing the necessary security for data exchange.\n\nHTTP does not encrypt data, leaving it vulnerable to interception. Port 80 is used for HTTP, which does not provide the security features required in the scenario.\n\nFTP, especially when operating over port 21, does not inherently provide encryption for data transmission. The scenario requires encrypted data exchange, which FTP does not fulfill without additional security measures like FTPS or SFTP.\n\nNetBIOS over TCP/IP is not related to securing web data transmission. It is an outdated protocol for network communication and does not provide the encryption and server identity verification required by the scenario.'
+        },
+        {
+          id: 5,
+          question: 'A network technician is configuring an email connection that will have a permanent connection to the mail server. What kind of email connection is the technician configuring?',
+          options: {
+            A: 'SMTP',
+            B: 'HTML',
+            C: 'POP3',
+            D: 'IMAP'
+          },
+          correct: 'D',
+          explanation: 'The Internet Message Access Protocol (IMAP) is a mail retrieval protocol that supports permanent connections to a server and connecting multiple clients to the same mailbox simultaneously.\n\nIn Simple Mail Transfer Protocol (SMTP), the SMTP server of the sender discovers the IP address of the recipient SMTP server by using the domain name part of the recipient\'s email address.\n\nHyperText Markup Language (HTML) web pages are plain text files with coded tags describing how to format the document.\n\nThe Post Office Protocol (POP) is an early example of a mailbox access protocol. POP is generally known as POP3 because the active version of the protocol is version 3.'
+        },
+        {
+          id: 6,
+          question: 'Which of the following BEST evaluates the role of a mailbox server in a modern network environment?',
+          options: {
+            A: 'A mailbox server primarily functions to store and manage email messages.',
+            B: 'A mailbox server is responsible for filtering spam and malicious emails before they reach the user\'s inbox, thereby protecting the network from potential threats.',
+            C: 'A mailbox server is used to host websites and web applications, providing HTTP and HTTPS access to users.',
+            D: 'A mailbox server primarily manages the authentication and authorization of users attempting to access network resources.'
+          },
+          correct: 'A',
+          explanation: 'Mailbox servers are integral to email systems, as they store and manage email messages, handle the delivery process, and provide access to users through various email clients. This aligns with the core functions of mailbox servers.\n\nWhile spam filtering is an important aspect of email security, it is typically handled by a separate component known as a mail filter or gateway, not the mailbox server itself. The mailbox server\'s primary role is not focused on filtering but on storing and managing emails.\n\nWeb servers are responsible for hosting websites and web applications, whereas mailbox servers are dedicated to managing email communications.\n\nPrimarily managing the authentication and authorization of users attempting to access network resources pertains to the role of directory and authentication servers, which handle user authentication and authorization. Mailbox servers do not primarily manage these functions; instead, they focus on email storage and management.'
+        },
+        {
+          id: 7,
+          question: 'Which of the following is a primary function of a mail server?',
+          options: {
+            A: 'Hosting websites and web applications',
+            B: 'Storing and managing large amounts of structured data',
+            C: 'Facilitating the sending and receiving of email messages',
+            D: 'Providing remote terminal access to network resources'
+          },
+          correct: 'C',
+          explanation: 'Mail servers are specifically designed to handle the sending, receiving, and storage of email messages. They manage email traffic and ensure that emails are delivered to the correct recipients. This is the primary function of mail servers.\n\nHosting websites and web applications is the primary function of web servers, not mail servers. Web servers use HTTP or HTTPS to serve web pages and applications to clients. This function is unrelated to the operations of mail servers.\n\nStoring and managing large amounts of structured data is associated with database servers, which are used to store, organize, and manage data for easy retrieval and manipulation. Mail servers do not primarily focus on data storage in the same way database servers do.\n\nProviding remote terminal access to network resources is typically associated with remote terminal access servers, which allow users to access network resources from remote locations. Mail servers do not provide this type of access, as their main role is to handle email communications.'
+        },
+        {
+          id: 8,
+          question: 'Your organization has been experiencing intermittent email delivery failures, and you have been tasked with analyzing the issue. Upon investigation, you discover that the mail server is frequently reaching its maximum capacity for concurrent connections. Which of the following analyses would BEST help you determine the root cause of this problem?',
+          options: {
+            A: 'Analyze the mail server\'s configuration settings to ensure they are optimized for handling the current volume of email traffic.',
+            B: 'Examine the web server\'s bandwidth usage to identify any potential network bottlenecks affecting email delivery.',
+            C: 'Review the database server\'s query performance to check for any delays in data retrieval impacting email processing.',
+            D: 'Evaluate the file/print server\'s resource allocation to determine if it is affecting the mail server\'s performance.'
+          },
+          correct: 'A',
+          explanation: 'Analyzing the mail server\'s configuration settings is crucial in understanding why it might be reaching its maximum capacity for concurrent connections. By ensuring that the server is configured to handle the expected volume of email traffic, you can identify if the issue is due to misconfiguration or if the server needs to be upgraded to accommodate higher demand.\n\nWhile network bottlenecks can affect email delivery, examining the web server\'s bandwidth usage is not directly related to the mail server\'s capacity issues. The focus should be on the mail server itself, as it is the component experiencing the problem.\n\nDatabase server performance is not directly related to the mail server\'s ability to handle concurrent connections. While slow data retrieval can affect applications, it is unlikely to be the root cause of the mail server\'s capacity issues.\n\nThe file/print server\'s resource allocation is not relevant to the mail server\'s capacity for handling email connections. The analysis should focus on the mail server\'s settings and performance, as it is the system directly involved in email delivery.'
+        },
+        {
+          id: 9,
+          question: 'Which of the following best describes the primary function of Network Monitoring Servers?',
+          options: {
+            A: 'To provide shared access to disk and print resources',
+            B: 'To store, organize, and manage large amounts of structured and unstructured data',
+            C: 'To monitor and analyze network traffic to ensure optimal performance and security',
+            D: 'To enable secure communication over the internet using encryption protocols'
+          },
+          correct: 'C',
+          explanation: 'Network monitoring servers are tasked with observing and analyzing network traffic to maintain network performance and security.\n\nProviding shared access to disk and print resources describes the function of File/Print Servers, which are responsible for allowing shared access to disk and print resources over a network. Network Monitoring Servers, on the other hand, focus on monitoring network traffic and performance.\n\nStoring, organizing, and managing large amounts of structured and unstructured data pertains to Database Servers, which are designed to handle the storage and management of data. Network Monitoring Servers do not primarily deal with data storage or management but rather with monitoring network activities.\n\nEnabling secure communication over the internet using encryption protocols. Incorrect is the function of servers that implement security protocols like HTTPS, which ensure secure communication over the internet. Network Monitoring Servers are not primarily focused on enabling secure communication but rather on monitoring network traffic and performance.'
+        },
+        {
+          id: 10,
+          question: 'Your organization has recently deployed a Network Monitoring Server to address frequent network outages and potential security breaches. After a week of monitoring, you receive a report indicating a significant increase in network traffic during non-business hours, along with several failed login attempts from an unfamiliar IP address. As the network analyst, how should you interpret these findings to enhance network security and performance?',
+          options: {
+            A: 'Conclude that the increased traffic is due to legitimate after-hours work by employees, and no action is needed.',
+            B: 'Determine that the failed login attempts are likely due to forgotten passwords and advise users to reset their credentials.',
+            C: 'Analyze the report to identify potential unauthorized access attempts and recommend implementing stricter access controls.',
+            D: 'Assume the network monitoring server is malfunctioning and schedule a maintenance check to resolve the issue.'
+          },
+          correct: 'C',
+          explanation: 'Analyzing the report to identify potential unauthorized access attempts and recommending the implementation of stricter access controls and monitoring demonstrates an analytical approach by considering the possibility of unauthorized access based on the report\'s findings.\n\nConcluding that the increased traffic is due to legitimate after-hours work by employees and no action is needed overlooks the potential security threat posed by the unusual traffic patterns and failed login attempts. Analyzing the situation requires considering the possibility of unauthorized access rather than assuming all activity is legitimate.\n\nWhile forgotten passwords can cause failed login attempts, this explanation does not account for the unusual timing and unfamiliar IP address. A deeper analysis is needed to assess potential security risks.\n\nAssuming a malfunction without further investigation dismisses the potential security threat. Analyzing the data should focus on understanding the traffic patterns and addressing any security vulnerabilities.'
+        },
+        {
+          id: 11,
+          question: 'A network technician securely connects to a remote server on port 3389. What protocol does the technician use?',
+          options: {
+            A: 'LDAP',
+            B: 'SSH',
+            C: 'Telnet',
+            D: 'RDP'
+          },
+          correct: 'D',
+          explanation: 'Remote Desktop Protocol (RDP) is Microsoft\'s protocol for operating remote graphical user interface (GUI) connections to a Windows machine. RDP uses port TCP/3389.\n\nThe Lightweight Directory Access Protocol (LDAP) is a TCP/IP protocol used to query and update an X.500 directory, and current directory products widely support it.\n\nSecure Shell (SSH) is the principal means of obtaining secure remote access to UNIX and Linux servers and most types of network appliances (switches, routers, and firewalls).\n\nTelnet is both a protocol and a terminal emulation software tool that transmits shell commands and output between a client and the remote host.'
+        },
+        {
+          id: 12,
+          question: 'Which of the following statements BEST describes the primary security concern associated with Telnet?',
+          options: {
+            A: 'Telnet encrypts all data transmissions, ensuring secure communication between client and server.',
+            B: 'Telnet transmits data, including passwords, in plaintext.',
+            C: 'Telnet uses a secure tunneling protocol to protect data integrity and confidentiality during transmission.',
+            D: 'Telnet requires multi-factor authentication, providing an additional layer of security against unauthorized access.'
+          },
+          correct: 'B',
+          explanation: 'Because Telnet transmits data in plaintext, it is vulnerable to eavesdropping and interception by malicious actors, which can lead to unauthorized access and data breaches.\n\nTelnet does not encrypt data transmissions. This is a common misconception. The lack of encryption is a significant security flaw, as it allows data to be intercepted in plaintext.\n\nTelnet does not use any secure tunneling protocol. This statement is false because Telnet lacks built-in security features to protect data integrity and confidentiality.\n\nTelnet does not inherently require multi-factor authentication. This statement is misleading, as Telnet\'s standard implementation does not include advanced authentication mechanisms, making it less secure compared to modern alternatives like SSH.'
+        },
+        {
+          id: 13,
+          question: 'Which of the following BEST describes the primary function of a Time Server in a networked environment?',
+          options: {
+            A: 'A Time Server is responsible for managing and storing large amounts of structured and unstructured data.',
+            B: 'A Time Server provides secure access to web applications and encrypts data transmitted over the network.',
+            C: 'A Time Server synchronizes the clocks of computers and devices within a network.',
+            D: 'A Time Server facilitates the transfer of files between a client and a server using encrypted protocols.'
+          },
+          correct: 'C',
+          explanation: 'The primary function of a Time Server is to synchronize the time across all devices in a network, ensuring that all systems operate on the same time reference, which is crucial for time-sensitive operations and logging.\n\nBeing responsible for managing and storing large amounts of structured and unstructured data pertains to a Database Server, which is designed to store, organize, and manage data, allowing users to retrieve and manipulate it as needed.\n\nProviding secure access to web applications and encrypting data transmitted over the network is related to Web Servers using HTTPS, which secure web communications through encryption, ensuring data privacy and integrity.\n\nFacilitating the transfer of files between a client and a server using encrypted protocols is associated with File Transfer Protocols (FTP, SFTP), which are used for transferring files over a network, often with encryption for security.'
+        },
+        {
+          id: 14,
+          question: 'Your company has recently experienced issues with inconsistent timestamps on transaction logs across multiple servers, leading to difficulties in tracking and auditing activities. As the network administrator, you need to resolve this issue to ensure all servers have synchronized time. Which of the following actions should you take to address this problem?',
+          options: {
+            A: 'Install and configure a centralized Time Server to synchronize the clocks of all network devices.',
+            B: 'Deploy a new Database Server to manage and store transaction logs more efficiently.',
+            C: 'Implement HTTPS on all servers to secure data transmission and improve timestamp accuracy.',
+            D: 'Set up a File Transfer Protocol (FTP) server to regularly back up transaction logs for auditing purposes.'
+          },
+          correct: 'A',
+          explanation: 'By installing and configuring a centralized Time Server, you can ensure that all devices on the network have synchronized time, which will resolve the issue of inconsistent timestamps on transaction logs.\n\nWhile a Database Server can help manage and store data, it does not address the issue of time synchronization across servers, which is the root cause of the inconsistent timestamps.\n\nHTTPS is used to secure data transmission over the network but does not directly affect the synchronization of time across servers. It does not resolve the issue of inconsistent timestamps.\n\nWhile setting up an FTP server for backups can aid in data recovery and auditing, it does not address the core issue of time synchronization, which is necessary for consistent timestamps.'
+        },
+        {
+          id: 15,
+          question: 'An energy company is upgrading its systems across multiple sites. The company would like to control the systems with software that communicates with the current programmable logic controllers (PLCs) and new RTUs. What kind of system is the company upgrading to?',
+          options: {
+            A: 'OT',
+            B: 'SCADA',
+            C: 'Embedded system',
+            D: 'ICS'
+          },
+          correct: 'B',
+          explanation: 'The company is upgrading to a supervisory control and data acquisition (SCADA) system, which will take the place of a control server in large-scale, multiple-site ICSs.\n\nAn embedded system network is known as an operational technology (OT) network, to distinguish it from an IT network.\n\nAn embedded system is an electronic device that performs a specific, dedicated function. Embedded systems might typically have operated within a closed network.\n\nAn industrial control system (ICS) provides mechanisms for workflow and process automation. An ICS controls machinery used in critical infrastructures, such as power and water suppliers.'
+        },
+        {
+          id: 16,
+          question: 'Question\nHow do embedded systems within a Supervisory Control and Data Acquisition (SCADA) system typically communicate with field devices?',
+          options: {
+            A: 'Through direct physical connections using USB cables',
+            B: 'By utilizing WAN communications such as cellular or satellite links',
+            C: 'Via local area network (LAN) connections using Ethernet cables',
+            D: 'Through wireless communication using Wi-Fi technology'
+          },
+          correct: 'B',
+          explanation: 'SCADA systems typically use WAN communications, such as cellular or satellite, to link the SCADA server to field devices. This allows for communication over large distances, which is typical for SCADA systems managing multiple-site industrial control systems.\n\nSCADA systems typically manage large-scale operations where direct physical connections like USB cables are impractical due to distance and scale.\n\nSCADA systems often require communication over long distances, which LAN connections using Ethernet cables are not suited for. WAN communications are more appropriate for such scenarios.\n\nWi-Fi technology is generally used for shorter-range communication and is not typically employed for the long-distance communication required by SCADA systems, which instead use WAN communications like cellular or satellite links.'
+        },
+        {
+          id: 17,
+          question: 'A security technician is installing a doorbell/video entry system for a customer so that the customer can see and communicate with people who come to their home when they aren\'t there. What kind of device is the doorbell/video entry system?',
+          options: {
+            A: 'Zigbee',
+            B: 'Hub and control system',
+            C: 'OT',
+            D: 'Smart device'
+          },
+          correct: 'D',
+          explanation: 'The doorbell/video entry system is a smart device, which is a device or appliance that users can configure and monitor over an IoT network.\n\nZigbee is a wireless technology. While the control system is typically joined to the Wi-Fi network, smart devices may use other wireless technologies, such as Z-Wave or Zigbee, to exchange data via the hub.\n\nA hub and control system are each required by IoT devices. The hub facilitates wireless networking while the control system operates the device.\n\nAn embedded system network is known as an operational technology (OT) network, to distinguish it from an IT network.'
+        },
+        {
+          id: 18,
+          question: 'You are setting up a smart home system that includes smart lightbulbs, a smart thermostat, and a video doorbell. You want to control all these devices remotely using your smartphone. Which component is essential for integrating these devices into a cohesive Internet of Things (IoT) network?',
+          options: {
+            A: 'A high-capacity data storage server to save all device settings and logs',
+            B: 'A powerful router to provide high-speed internet to each device',
+            C: 'A hub/control system to facilitate communication and control of the devices',
+            D: 'A backup power supply to ensure devices remain operational during power outages'
+          },
+          correct: 'C',
+          explanation: 'A hub/control system is essential for integrating IoT devices into a cohesive network. It facilitates communication between devices and allows you to control them remotely using your smartphone.\n\nWhile data storage can be useful for logging and settings, it is not essential for integrating and controlling IoT devices. The primary need is for communication and control, not storage.\n\nAlthough a router is important for internet connectivity, the key component for integrating and controlling IoT devices is a hub/control system, not just internet access.\n\nWhile a backup power supply can be beneficial for maintaining operation during outages, it is not essential for the integration and control of IoT devices in a network. The focus is on communication and control.'
+        },
+        {
+          id: 19,
+          question: 'What is a key characteristic of a legacy system?',
+          options: {
+            A: 'A legacy system is always supported by its vendor with regular updates.',
+            B: 'A legacy system is typically used for modern applications and services.',
+            C: 'A legacy system is no longer directly supported by its vendor.',
+            D: 'A legacy system is designed to integrate seamlessly with new technologies.'
+          },
+          correct: 'C',
+          explanation: 'A legacy system is one that is no longer directly supported by its vendor. This lack of support is a defining characteristic of legacy systems and poses security risks.\n\nA legacy system is defined by the fact that it is no longer directly supported by its vendor. This means that regular updates and support are not provided, which is a significant risk factor for such systems.\n\nLegacy systems are generally used for older applications and services that are too complex or costly to migrate to modern platforms. They are not typically associated with modern applications.\n\nLegacy systems often do not integrate well with new technologies. They are typically retained because they perform specific functions that are difficult to replace, not because they work well with modern systems.'
+        },
+        {
+          id: 20,
+          question: 'Your organization uses a legacy system that is crucial for processing customer transactions. Recently, an audit revealed that this system poses significant security vulnerabilities. You need to analyze the situation and decide on a strategic approach to address these vulnerabilities while ensuring business continuity. Which of the following actions would BEST balance security and operational needs?',
+          options: {
+            A: 'Conduct a risk assessment to identify specific vulnerabilities and develop a targeted mitigation plan.',
+            B: 'Immediately shut down the legacy system to prevent any potential security breaches.',
+            C: 'Ignore the audit findings, as the system has been operating without issues for years.',
+            D: 'Outsource the management of the legacy system to a third-party vendor specializing in legacy systems.'
+          },
+          correct: 'A',
+          explanation: 'Conducting a risk assessment allows you to analyze the specific vulnerabilities of the legacy system and develop a targeted mitigation plan. This approach balances security needs with operational requirements by addressing vulnerabilities without disrupting business continuity.\n\nShutting down the legacy system immediately could disrupt business operations and is not a balanced approach. While it addresses security concerns, it fails to consider the operational impact and continuity of customer transactions.\n\nIgnoring the audit findings is not a responsible approach. The security risks associated with legacy systems, and failing to address these vulnerabilities could lead to exploitation and potential breaches.\n\nWhile outsourcing might provide some expertise in managing legacy systems, it does not directly address the specific vulnerabilities identified in the audit. A targeted mitigation plan based on a risk assessment would be more effective in balancing security and operational needs.'
+        },
+        {
+          id: 21,
+          question: 'A company has recently experienced performance issues with its web application during peak usage times. The application is hosted on multiple servers, but users report slow response times and occasional timeouts. As a network administrator, you are tasked with resolving these issues. Which solution would BEST address the company\'s performance problems?',
+          options: {
+            A: 'Implement a load balancer to distribute incoming requests evenly across all servers.',
+            B: 'Install a firewall to block unnecessary traffic and reduce server load.',
+            C: 'Deploy an intrusion detection system to monitor and alert on suspicious activities.',
+            D: 'Set up a spam gateway to filter out unwanted email traffic.'
+          },
+          correct: 'A',
+          explanation: 'Implementing a load balancer will distribute incoming client requests evenly across all available servers. This helps to manage the load more effectively, preventing any single server from becoming overwhelmed and improving overall application performance during peak usage times.\n\nWhile a firewall can block unnecessary traffic, it does not address the distribution of legitimate client requests across multiple servers. The primary issue is related to load distribution, which is best handled by a load balancer.\n\nAn intrusion detection system (IDS) focuses on monitoring and alerting for suspicious activities, not on improving performance or distributing client requests. The performance issue is not related to security threats but to load management.\n\nA spam gateway is designed to filter email traffic, which is unrelated to the performance issues of a web application. The problem lies in managing web application requests, not email traffic.'
+        },
+        {
+          id: 22,
+          question: 'Company employees are accessing the same resources on the internet many times a day. As the network administrator, you configure a solution that forwards traffic to and from the internet and also caches content to improve performance and reduce bandwidth consumption. What solution are you implementing?',
+          options: {
+            A: 'NAT',
+            B: 'Proxy server',
+            C: 'UTM',
+            D: 'Load balancer'
+          },
+          correct: 'B',
+          explanation: 'A proxy server takes a whole HTTP request from a client, checks it, and then forwards it to and from the destination server on the internet. It also caches content to improve performance.\n\nIn a port-based or overloaded network address translation (NAT), a NAT device translates between the private IP addresses used on the LAN and the public IP address on the router\'s WAN interface.\n\nA unified threat management (UTM) appliance enforces a variety of security policies and controls, combining the work of multiple security functions.\n\nA load balancer distributes client requests across server nodes in a farm or pool and can deploy in any situation where multiple servers are providing the same function.'
+        },
+        {
+          id: 23,
+          question: 'As a network administrator for your company, you want to set up a network device that manages traffic leaving and entering your network from the outside. Which of the following proxy server configurations would BEST meet your requirements?',
+          options: {
+            A: 'Transparent proxy',
+            B: 'Non-transparent proxy',
+            C: 'Content filter',
+            D: 'VPN'
+          },
+          correct: 'B',
+          explanation: 'A forward proxy server manages traffic leaving and entering your network from the outside.\n\nA reverse proxy server is placed between the servers and client machines internally to monitor traffic between them.\n\nA content filter is a role of a proxy server that is designed to block traffic by regulating incoming and outgoing connection requests. This prevents users from accessing websites they shouldn\'t have access to.\n\nA VPN (or website proxy) allows users to connect to the internet anonymously. All data is encrypted, and not even the ISP can see the contents of the traffic.'
+        },
+        {
+          id: 24,
+          question: 'A local dentist has contracted with you to implement a network in her new office. Because of security concerns related to patient privacy laws, she has asked that the new network meet the following criteria and be cost-effective:\nNo one from the internet should be able to access her internal network.\nEmail messages should be scanned for spam, phishing attacks, and malware before they reach users\' workstations.\nEmployees\' access to non-work-related websites, especially sites that contain inappropriate content, should be blocked.\nA system should be put in place to detect and prevent external attacks on her network.\nWhich of the following would BEST meet your client\'s criteria?',
+          options: {
+            A: 'Implement an all-in-one UTM security appliance.',
+            B: 'Implement a firewall.',
+            C: 'Implement an email security appliance.',
+            D: 'Implement a content filter.',
+            E: 'Implement an intrusion prevention system (IPS).'
+          },
+          correct: 'A',
+          explanation: 'The network criteria specified by your client require several different network devices to be implemented, including a firewall, an email scanner, a content filter, and an intrusion prevention system. The most cost-effective way to best meet your client\'s criteria would be an all-in-one UTM security appliance.\n\nWhile you could purchase each device separately, the cost of doing so would probably be quite high. Because you are working with a small business, an all-in-one security appliance that includes all of these functions in a single device would be more cost-effective and easier for you to manage.'
+        },
+        {
+          id: 25,
+          question: 'What is the first step in troubleshooting a limited connectivity issue for a single host in a wired network?',
+          options: {
+            A: 'Verify that the patch cords are properly terminated and connected to the network ports.',
+            B: 'Check the switch configuration for port security settings.',
+            C: 'Use a cable tester to verify the structured cabling.',
+            D: 'Update the NIC\'s device driver software.'
+          },
+          correct: 'A',
+          explanation: 'The first step in troubleshooting limited connectivity for a single host is to check the physical connections, such as ensuring that the patch cords are properly terminated and securely connected to the network ports. This is a basic but essential step to rule out simple physical issues before moving on to more complex troubleshooting.\n\nWhile port security settings on the switch can cause connectivity issues, this is not the first step in troubleshooting. Physical connections should be checked before investigating switch configurations.\n\nUsing a cable tester to verify structured cabling is a more advanced step in troubleshooting. It is performed after confirming that the patch cords and physical connections are not the source of the problem.\n\nUpdating the NIC\'s device driver software is a potential solution for connectivity issues caused by driver problems. However, this is not the first step in troubleshooting. Physical connections should be checked before addressing software-related issues.'
+        },
+        {
+          id: 26,
+          question: 'A user reports limited connectivity on their workstation. Upon investigation, you find that the workstation is connected to the network but cannot access certain external websites. Other users on the same network do not have this issue. You run the ipconfig command and notice that the workstation has a valid IP address, subnet mask, and default gateway. What is the MOST likely cause of the issue, and what should you do next?',
+          options: {
+            A: 'The DNS server settings are incorrect. Reconfigure the workstation to use the correct DNS server.',
+            B: 'The network cable is faulty. Replace the cable with a known good one.',
+            C: 'The switch port is experiencing port flapping. Check the switch logs for port status changes.',
+            D: 'The user\'s computer has a malware infection. Disconnect the workstation and run a malware scan.'
+          },
+          correct: 'A',
+          explanation: 'If the workstation has a valid IP address, subnet mask, and default gateway but cannot access certain external websites, the issue is likely related to DNS resolution. Incorrect DNS server settings can prevent the workstation from resolving domain names to IP addresses, leading to limited connectivity for external websites. Reconfiguring the DNS server settings to point to a valid DNS server will resolve the issue.\n\nA faulty network cable would likely result in no connectivity or intermittent connectivity, not an issue limited to accessing certain external websites. Since the workstation has a valid IP configuration, the cable is functioning properly.\n\nPort flapping causes intermittent connectivity as the port repeatedly transitions between up and down states. This would affect all network activity, not just access to certain external websites. The issue described is more specific to DNS resolution.\n\nWhile malware can cause network issues, the symptoms described (valid IP configuration but limited access to external websites) are more indicative of a DNS configuration problem. Malware is not the most likely cause in this scenario.'
+        },
+        {
+          id: 27,
+          question: 'After several new computers are connected to a network device, every computer connected to the device begins to experience slow transfer speeds. Which of the following is the FIRST step to troubleshoot this problem?',
+          options: {
+            A: 'Determine whether the network device is a hub or a switch.',
+            B: 'Use a loopback plug to determine whether each port on the network device is good.',
+            C: 'Use a loopback plug to determine whether the NIC in each computer is good.',
+            D: 'Use a cable tester to determine whether all cables between each computer and the device are good.'
+          },
+          correct: 'A',
+          explanation: 'When troubleshooting slow speeds, you need first to determine which device is running slowly (such as a hub or switch). If a specific resource is experiencing slow speeds, you need to focus your efforts on that resource.\n\nThe problem is unlikely to be a bad port on the network device, which would only affect one computer.\n\nIf the problem is a bad NIC, already knowing whether the network device is a hub or switch would help isolate the problem.\n\nA bad cable would only affect the computer it was connected to, but all computers are experiencing slow transfer speeds in this scenario.'
+        },
+        {
+          id: 28,
+          question: 'A user reports that their file transfers over the network are significantly slower than usual. Upon investigation, you find that the issue is isolated to this user\'s workstation. You check the cabling and find no visible damage or interference. What should you do next to troubleshoot the issue?',
+          options: {
+            A: 'Check the duplex settings on the user\'s network adapter and the switch port.',
+            B: 'Replace the user\'s Ethernet cable with a shielded cable.',
+            C: 'Reposition the user\'s workstation closer to the router.',
+            D: 'Update the firmware on the router.'
+          },
+          correct: 'A',
+          explanation: 'Mismatched duplex settings on the network adapter and switch port can reduce network speed. Ensuring that both are set to auto-negotiate is a critical step in troubleshooting slow speeds. Since the issue is isolated to one workstation, this is the most logical next step.\n\nYou should use shielded cables only when interference is suspected. Since no interference or damage was found during the cabling check, replacing the cable is unnecessary at this stage.\n\nRepositioning is a troubleshooting step for wireless networks, not for cabled connections. The user\'s workstation is connected via Ethernet, so physical proximity to the router is irrelevant.\n\nThe issue is isolated to a single workstation. Updating the router firmware would be a step to address network-wide issues, not a problem specific to one user.'
+        },
+        {
+          id: 29,
+          question: 'A network technician troubleshoots an issue where the video conferencing system keeps freezing up and dropping out. The technician determines that the network is not congested and the signal is not being processed fast enough to meet the streaming requirement. What is this type of issue known as?',
+          options: {
+            A: 'Latency',
+            B: 'VoIP',
+            C: 'QoS',
+            D: 'Jitter'
+          },
+          correct: 'A',
+          explanation: 'This issue is known as latency, which is the time it takes for a signal to reach the recipient. Processing delays at intermediate systems, such as routers, can cause latency to be worse.\n\nVoice over Internet Protocol (VoIP) is a generic name for protocols that carry voice traffic over data networks.\n\nQuality of service (QoS) means that switches, access points, and routers are all configured to identify VoIP data and prioritize it over bursty data.\n\nJitter is the amount of variation in delay over time, and network technicians can measure it by sampling the elapsed time between packets arriving. Jitter is typically caused by network congestion.'
+        },
+        {
+          id: 30,
+          question: 'What is the maximum one-way latency that VoIP can support without significantly impacting call quality?',
+          options: {
+            A: '50 milliseconds (ms)',
+            B: '150 milliseconds (ms)',
+            C: '300 milliseconds (ms)',
+            D: '500 milliseconds (ms)'
+          },
+          correct: 'B',
+          explanation: 'VoIP can support a maximum one-way latency of about 150 milliseconds. Latency beyond this threshold can lead to noticeable delays in voice communication, which can significantly degrade call quality.\n\nWhile lower latency is always better for VoIP, 50 milliseconds is not the maximum one-way latency VoIP can support. VoIP systems are designed to tolerate latency of up to 150 milliseconds without significant impact on call quality.\n\nA one-way latency of 300 milliseconds is too high for VoIP and would result in noticeable delays and poor call quality. This exceeds the acceptable threshold for effective real-time communication.\n\nA one-way latency of 500 milliseconds is far beyond the acceptable limit for VoIP. Such high latency would make real-time communication nearly impossible, leading to severe disruptions in call quality.'
+        },
+        {
+          id: 31,
+          question: 'A company is experiencing poor VoIP call quality, including jitter and delays. You analyze the network and find that the issue occurs during peak usage times when multiple devices are streaming videos and downloading large files. The company uses a SOHO router without advanced traffic management features. What is the MOST likely cause of the VoIP issues?',
+          options: {
+            A: 'The VoIP application is not compatible with the SOHO router.',
+            B: 'The SOHO router lacks Quality of Service (QoS) configuration to prioritize VoIP traffic.',
+            C: 'The VoIP phones are outdated and cannot handle modern network traffic.',
+            D: 'The Internet Service Provider (ISP) is throttling VoIP traffic during peak hours.'
+          },
+          correct: 'B',
+          explanation: 'The lack of QoS on the SOHO router is the most likely cause of the VoIP issues. Without QoS, the router cannot prioritize VoIP traffic over other types of data, such as video streaming or file downloads. This results in jitter and delays during peak usage times, as VoIP packets are delayed or dropped due to network congestion.\n\nVoIP applications are generally compatible with most routers, including SOHO models. The issue here is not compatibility but the router\'s inability to prioritize VoIP traffic during periods of high network usage.\n\nThe age of the VoIP phones is not the issue in this scenario. The problem lies in the network\'s inability to prioritize VoIP traffic, which is unrelated to the phones themselves.\n\nWhile ISP throttling could theoretically cause issues, there is no evidence in this scenario to suggest that the ISP is specifically targeting VoIP traffic. The described problem is more likely due to the lack of QoS on the SOHO router.'
+        },
+        {
+          id: 32,
+          question: 'You are an IT technician tasked with resolving a wired connectivity issue for a workstation in an office. The user reports intermittent connectivity problems. Upon inspection, you notice that the link LEDs on the network adapter and switch port are flickering inconsistently. What is the BEST next step to troubleshoot and resolve the issue?',
+          options: {
+            A: 'Replace the network adapter (NIC) on the workstation.',
+            B: 'Substitute the current patch cord with a known good cable.',
+            C: 'Update the NIC\'s device driver software.',
+            D: 'Use a loopback tool to test the switch port.'
+          },
+          correct: 'B',
+          explanation: 'The first step in troubleshooting intermittent connectivity issues is to check the physical connections, starting with the patch cord. A faulty or improperly terminated patch cord is a common cause of intermittent connectivity. Substituting it with a known good cable is a quick and effective way to rule out this potential issue.\n\nReplacing the NIC is a more invasive and time-consuming step that should only be considered after ruling out simpler issues, such as faulty patch cords or bad switch ports. The problem may not be with the NIC at all.\n\nUpdating the NIC\'s driver is typically a solution for software-related issues, such as speed mismatches or configuration problems. In this scenario, the flickering LEDs suggest a physical connectivity issue, which should be addressed first.\n\nUsing a loopback tool is a more advanced diagnostic step that is typically performed after simpler troubleshooting steps, such as checking cables and connections, have been completed. It is not the best next step in this scenario.'
+        },
+        {
+          id: 33,
+          question: 'You have just installed a wireless network, but the network is experiencing slow speeds, especially when accessing the internet from your workstation. Which action should you try FIRST to resolve the issue?',
+          options: {
+            A: 'Move the wireless access point.',
+            B: 'Reset your wireless router to the factory defaults.',
+            C: 'Add a network extender.',
+            D: 'Move your workstation closer to the wireless access point.'
+          },
+          correct: 'A',
+          explanation: 'Slow wireless speeds can be caused by weak signal strength. If weak spots are found, the easiest and least expensive first step would be to move the wireless access point.\n\nYou could also try adding a network extender, but this solution would mean an additional cost.\n\nMoving your workstation closer to the wireless access point could involve a lot of work (if it is even an option).\n\nResetting your wireless router to the factory defaults could cause other issues and probably won\'t resolve the issue with slow speeds.'
+        },
+        {
+          id: 34,
+          question: 'A user reports intermittent connectivity and slow transfer speeds on the office Wi-Fi network. Upon investigation, you find that the user\'s device is connected to the 2.4 GHz band, while other devices connected to the 5 GHz band are not experiencing any issues. Additionally, the Wi-Fi analyzer shows that the 2.4 GHz band is heavily congested with multiple overlapping networks. What is the BEST course of action to resolve the issue?',
+          options: {
+            A: 'Adjust the channel settings on the wireless access point to a less congested channel in the 2.4 GHz band.',
+            B: 'Move the user\'s device closer to the wireless access point to improve the signal strength.',
+            C: 'Configure the user\'s device to connect to the 5 GHz band instead of the 2.4 GHz band.',
+            D: 'Replace the wireless access point with a newer model that supports higher speeds.'
+          },
+          correct: 'C',
+          explanation: 'The 5 GHz band is less congested and offers better performance in terms of speed and reliability compared to the 2.4 GHz band, especially in environments with many overlapping networks. Configuring the user\'s device to connect to the 5 GHz band will resolve the issue of congestion and improve connectivity. This is the most effective solution based on the analysis of the problem.\n\nWhile adjusting the channel settings can reduce interference in the 2.4 GHz band, it does not address the fundamental issue of congestion caused by multiple overlapping networks. Switching to the 5 GHz band is a more effective solution in this scenario.\n\nMoving closer to the access point might improve signal strength, but it does not resolve the issue of congestion in the 2.4 GHz band. The problem is not related to signal strength but to interference and congestion.\n\nReplacing the access point is unnecessary in this scenario because the issue is related to the user\'s device being connected to the congested 2.4 GHz band. The existing access point already supports the 5 GHz band, which is a viable solution. Replacing the hardware would be an excessive and costly approach.'
+        },
+        {
+          id: 35,
+          question: 'A web developer plans out a new website, including uniform resource locators (URLs) for each page. What are parts of the URL that the web developer will need to consider?',
+          options: {
+            A: 'File server',
+            B: 'FQDN',
+            C: 'Protocol',
+            D: 'File path'
+          },
+          correct: ['B', 'C', 'D'],
+          explanation: 'The developer will need to consider the fully qualified domain name (FQDN), which is not case-sensitive. The host location can also be an IP address; an IPv6 address must be in square brackets.\n\nThe developer will need to consider the protocol that describes the access method, which will likely be HyperText Transfer Protocol (HTTP) or HyperText Transfer Protocol Secure (HTTPS).\n\nThe developer will need to consider the file path, which specifies the directory and file name location of the resource (if required). The file path may or may not be case-sensitive.\n\nIn file server-based networks, a central machine provides dedicated file and print services to workstations. The benefits of server-based networks include ease of administration through centralization.'
+        }
+      ];
+
+      // =========================================================================
+      // Application State
+      // =========================================================================
+      function cloneDefaultQuestions() {
+        return JSON.parse(JSON.stringify(DEFAULT_MODULE_7_QUESTIONS));
+      }
+
+      function createDefaultState() {
+        return {
+          questions: cloneDefaultQuestions(),
+          currentIndex: 0,
+          selections: {}, // { [questionId]: string[] }
+          checked: {},    // { [questionId]: { isCorrect: boolean, correctAnswers: string[] } }
+          projectorMode: false,
+          summaryVisible: false
+        };
+      }
+
+      let state = loadState();
+      let speechTimeoutId = null;
+      let lastFocusedBeforeModal = null;
+
+      // =========================================================================
+      // Persistence & Normalization
+      // =========================================================================
+      function normalizeCorrectAnswers(correct) {
+        if (Array.isArray(correct)) {
+          return correct
+            .map((item) => String(item).trim().toUpperCase())
+            .filter((item) => OPTION_LETTERS.includes(item));
+        }
+        if (typeof correct === 'string') {
+          const trimmed = correct.trim();
+          if (trimmed.startsWith('[')) {
+            try {
+              const parsed = JSON.parse(trimmed);
+              if (Array.isArray(parsed)) {
+                return parsed
+                  .map((item) => String(item).trim().toUpperCase())
+                  .filter((item) => OPTION_LETTERS.includes(item));
+              }
+            } catch (e) {
+              // Fall back to comma/letter parsing
+            }
+          }
+          return trimmed
+            .split(/[,\s]+/)
+            .map((item) => item.trim().toUpperCase())
+            .filter((item) => OPTION_LETTERS.includes(item));
+        }
+        return [];
+      }
+
+      function sanitizeQuestion(raw, fallbackId) {
+        if (!raw || typeof raw !== 'object') return null;
+        const qText = typeof raw.question === 'string' ? raw.question.trim() : '';
+        if (!qText) return null;
+
+        const cleanOptions = {};
+        const srcOptions = raw.options && typeof raw.options === 'object' ? raw.options : {};
+        for (const letter of OPTION_LETTERS) {
+          if (typeof srcOptions[letter] === 'string' && srcOptions[letter].trim() !== '') {
+            cleanOptions[letter] = srcOptions[letter].trim();
+          }
+        }
+        const lettersPresent = Object.keys(cleanOptions);
+        if (lettersPresent.length < 2) return null;
+
+        const correctList = normalizeCorrectAnswers(raw.correct).filter((l) => lettersPresent.includes(l));
+        if (correctList.length === 0) return null;
+
+        const explanationText = typeof raw.explanation === 'string' && raw.explanation.trim() !== ''
+          ? raw.explanation.trim()
+          : 'No additional explanation provided for this question.';
+
+        return {
+          id: raw.id !== undefined ? raw.id : fallbackId,
+          question: qText,
+          options: cleanOptions,
+          correct: correctList.length > 1 ? correctList : correctList[0],
+          explanation: explanationText
+        };
+      }
+
+      function loadState() {
+        try {
+          const savedRaw = localStorage.getItem(STORAGE_KEY);
+          if (!savedRaw) {
+            return createDefaultState();
+          }
+          const parsed = JSON.parse(savedRaw);
+          if (!parsed || typeof parsed !== 'object') {
+            return createDefaultState();
+          }
+
+          let questions = Array.isArray(parsed.questions) && parsed.questions.length > 0
+            ? parsed.questions.map((q, idx) => sanitizeQuestion(q, idx + 1)).filter(Boolean)
+            : cloneDefaultQuestions();
+
+          if (questions.length === 0) {
+            questions = cloneDefaultQuestions();
+          }
+
+          const maxIdx = Math.max(0, questions.length - 1);
+          const currentIndex = Number.isInteger(parsed.currentIndex)
+            ? Math.min(Math.max(0, parsed.currentIndex), maxIdx)
+            : 0;
+
+          const selections = parsed.selections && typeof parsed.selections === 'object' ? parsed.selections : {};
+          const checked = parsed.checked && typeof parsed.checked === 'object' ? parsed.checked : {};
+
+          return {
+            questions,
+            currentIndex,
+            selections,
+            checked,
+            projectorMode: Boolean(parsed.projectorMode),
+            summaryVisible: Boolean(parsed.summaryVisible)
+          };
+        } catch (err) {
+          return createDefaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          showBanner('Unable to save progress to local storage.', 'warning');
+        }
+      }
+
+      // =========================================================================
+      // Non-Conflicting Focus & Screen-Reader Announcement Queue
+      // =========================================================================
+      function announceToScreenReader(message, priority = 'assertive', focusTarget = null) {
+        if (!message) return;
+
+        if (speechTimeoutId !== null) {
+          clearTimeout(speechTimeoutId);
+          speechTimeoutId = null;
+        }
+
+        if (focusTarget && typeof focusTarget.focus === 'function') {
+          try {
+            focusTarget.focus({ preventScroll: true });
+          } catch (e) {
+            focusTarget.focus();
+          }
+        }
+
+        const targetRegion = priority === 'polite'
+          ? document.getElementById('sr-polite')
+          : document.getElementById('sr-assertive');
+
+        targetRegion.textContent = '';
+
+        speechTimeoutId = setTimeout(() => {
+          targetRegion.textContent = message;
+          speechTimeoutId = null;
+        }, 120);
+      }
+
+      // =========================================================================
+      // Helper Functions for Questions & Answers
+      // =========================================================================
+      function getCurrentQuestion() {
+        return state.questions[state.currentIndex] || null;
+      }
+
+      function getOptionKeys(question) {
+        return OPTION_LETTERS.filter((letter) => Object.prototype.hasOwnProperty.call(question.options, letter));
+      }
+
+      function isMultiSelect(question) {
+        return normalizeCorrectAnswers(question.correct).length > 1;
+      }
+
+      function getSelectedForQuestion(questionId) {
+        const sel = state.selections[questionId];
+        return Array.isArray(sel) ? sel.slice() : [];
+      }
+
+      function getCheckedForQuestion(questionId) {
+        return state.checked[questionId] || null;
+      }
+
+      function getExplanationParagraphs(explanation) {
+        return String(explanation || '')
+          .split(/\n\s*\n/)
+          .map((p) => p.trim())
+          .filter(Boolean);
+      }
+
+      function showBanner(message, type = 'info') {
+        const banner = document.getElementById('status-banner');
+        const textEl = document.getElementById('status-banner-text');
+        const iconEl = document.getElementById('status-banner-icon');
+
+        banner.className = 'rounded-xl border px-4 py-3 text-sm font-medium flex items-center justify-between gap-3';
+        if (type === 'success') {
+          banner.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-900');
+          iconEl.className = 'fa-solid fa-circle-check text-emerald-600';
+        } else if (type === 'warning' || type === 'error') {
+          banner.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-900');
+          iconEl.className = 'fa-solid fa-triangle-exclamation text-rose-600';
+        } else {
+          banner.classList.add('bg-indigo-50', 'border-indigo-200', 'text-indigo-900');
+          iconEl.className = 'fa-solid fa-circle-info text-indigo-600';
+        }
+
+        textEl.textContent = message;
+        banner.classList.remove('hidden');
+      }
+
+      function hideBanner() {
+        document.getElementById('status-banner').classList.add('hidden');
+      }
+
+      // =========================================================================
+      // Formatting Speech Strings for Screen Readers
+      // =========================================================================
+      function buildQuestionSpeechText(question, index, total) {
+        const keys = getOptionKeys(question);
+        const multi = isMultiSelect(question);
+        const modeLabel = multi ? 'Multiple select question.' : 'Single choice question.';
+        const optionsSpeech = keys
+          .map((letter) => `Option ${letter}: ${question.options[letter]}`)
+          .join('. ');
+        return `Question ${index + 1} of ${total}. ${modeLabel} ${question.question} ${optionsSpeech}`;
+      }
+
+      function buildFeedbackSpeechText(question, checkResult) {
+        const outcome = checkResult.isCorrect ? 'Correct!' : 'Incorrect.';
+        const correctFormatted = checkResult.correctAnswers.map((l) => `Option ${l}`).join(', ');
+        const paragraphs = getExplanationParagraphs(question.explanation).join(' ');
+        return `${outcome} Correct answer: ${correctFormatted}. Explanation: ${paragraphs}`;
+      }
+
+      function buildScoreSpeechText() {
+        const totalQuestions = state.questions.length;
+        const checkedEntries = Object.values(state.checked);
+        const checkedCount = checkedEntries.length;
+        const correctCount = checkedEntries.filter((c) => c && c.isCorrect).length;
+        const pct = checkedCount > 0 ? Math.round((correctCount / checkedCount) * 100) : 0;
+        const answeredCount = Object.keys(state.selections).filter(
+          (qId) => Array.isArray(state.selections[qId]) && state.selections[qId].length > 0
+        ).length;
+
+        return `Current score: ${correctCount} out of ${checkedCount} checked (${pct} percent). ${answeredCount} of ${totalQuestions} questions answered. Currently on question ${state.currentIndex + 1} of ${totalQuestions}.`;
+      }
+
+      // =========================================================================
+      // Rendering Quiz UI
+      // =========================================================================
+      function renderAll() {
+        applyProjectorMode();
+        renderHeaderStats();
+        renderNavigator();
+
+        const summaryCard = document.getElementById('summary-card');
+        const questionRegion = document.getElementById('question-region');
+        const feedbackCard = document.getElementById('feedback-card');
+
+        if (state.summaryVisible || state.questions.length === 0) {
+          questionRegion.classList.add('hidden');
+          feedbackCard.classList.add('hidden');
+          summaryCard.classList.remove('hidden');
+          renderSummaryCard();
+          return;
+        }
+
+        summaryCard.classList.add('hidden');
+        questionRegion.classList.remove('hidden');
+        renderQuestionCard();
+        renderFeedbackCard();
+      }
+
+      function applyProjectorMode() {
+        const btn = document.getElementById('projector-toggle-btn');
+        const label = document.getElementById('projector-status-label');
+        if (state.projectorMode) {
+          document.body.classList.add('projector-mode');
+          btn.setAttribute('aria-pressed', 'true');
+          label.textContent = 'Large';
+        } else {
+          document.body.classList.remove('projector-mode');
+          btn.setAttribute('aria-pressed', 'false');
+          label.textContent = 'Standard';
+        }
+      }
+
+      function renderHeaderStats() {
+        const total = state.questions.length;
+        const currentNum = total > 0 ? state.currentIndex + 1 : 0;
+        document.getElementById('progress-counter').textContent = `Question ${currentNum} of ${total}`;
+
+        const checkedList = Object.values(state.checked);
+        const checkedCount = checkedList.length;
+        const correctCount = checkedList.filter((c) => c && c.isCorrect).length;
+        const pct = checkedCount > 0 ? Math.round((correctCount / checkedCount) * 100) : 0;
+        document.getElementById('score-counter').innerHTML =
+          `<i class="fa-solid fa-check-circle" aria-hidden="true"></i><span>Score: ${correctCount} / ${checkedCount} checked (${pct}%)</span>`;
+
+        const answeredCount = state.questions.filter((q) => {
+          const sel = state.selections[q.id];
+          return Array.isArray(sel) && sel.length > 0;
+        }).length;
+        document.getElementById('answered-tally').textContent = `${answeredCount} / ${total} answered`;
+
+        const fillPct = total > 0 ? Math.round((currentNum / total) * 1000) / 10 : 0;
+        document.getElementById('progress-bar-fill').style.width = `${fillPct}%`;
+      }
+
+      function renderQuestionCard() {
+        const q = getCurrentQuestion();
+        if (!q) return;
+
+        const keys = getOptionKeys(q);
+        const multi = isMultiSelect(q);
+        const selected = getSelectedForQuestion(q.id);
+        const checked = getCheckedForQuestion(q.id);
+        const correctSet = checked ? new Set(checked.correctAnswers) : new Set();
+
+        document.getElementById('question-badge').textContent = `Question ${state.currentIndex + 1} of ${state.questions.length}`;
+        const modeBadge = document.getElementById('selection-mode-badge');
+        const multiCounter = document.getElementById('multi-select-counter');
+        const helperNote = document.getElementById('question-helper-note');
+
+        if (multi) {
+          modeBadge.textContent = `Multiple Select (Choose ${normalizeCorrectAnswers(q.correct).length})`;
+          multiCounter.classList.remove('hidden');
+          multiCounter.textContent = `${selected.length} selected`;
+          helperNote.textContent = 'Select all applicable options using A–G, 1–7, Space, or click/tap, then press Enter or click Check Answer.';
+        } else {
+          modeBadge.textContent = 'Single Choice';
+          multiCounter.classList.add('hidden');
+          helperNote.textContent = 'Select one option using A–G, 1–7, Arrow keys, or click/tap, then press Enter or click Check Answer.';
+        }
+
+        document.getElementById('question-heading').textContent = q.question;
+
+        const readExpBtn = document.getElementById('read-explanation-btn');
+        if (checked) {
+          readExpBtn.classList.remove('hidden');
+        } else {
+          readExpBtn.classList.add('hidden');
+        }
+
+        const container = document.getElementById('options-container');
+        container.innerHTML = '';
+
+        if (multi) {
+          container.setAttribute('role', 'group');
+          container.setAttribute('aria-label', `Question ${state.currentIndex + 1} options`);
+          container.removeAttribute('aria-activedescendant');
+        } else {
+          container.setAttribute('role', 'radiogroup');
+          container.setAttribute('aria-label', `Question ${state.currentIndex + 1} options`);
+        }
+
+        const activeRadioLetter = selected.length > 0 && keys.includes(selected[0]) ? selected[0] : keys[0];
+
+        keys.forEach((letter, idx) => {
+          const isSelected = selected.includes(letter);
+          const optText = q.options[letter];
+          const optId = `option-${q.id}-${letter}`;
+
+          let postStatusLabel = '';
+          let postStatusBadge = '';
+          if (checked) {
+            const isCorrectOpt = correctSet.has(letter);
+            if (isCorrectOpt) {
+              postStatusLabel = ' (Correct Answer)';
+              postStatusBadge = `<span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300"><i class="fa-solid fa-check" aria-hidden="true"></i>Correct Answer</span>`;
+            } else if (isSelected && !isCorrectOpt) {
+              postStatusLabel = ' (Your Incorrect Selection)';
+              postStatusBadge = `<span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-900 border border-rose-300"><i class="fa-solid fa-xmark" aria-hidden="true"></i>Your Incorrect Selection</span>`;
+            } else if (multi && isCorrectOpt && !isSelected) {
+              postStatusLabel = ' (Missed Correct Answer)';
+              postStatusBadge = `<span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300"><i class="fa-solid fa-exclamation" aria-hidden="true"></i>Missed Correct Answer</span>`;
+            }
+          }
+
+          const card = document.createElement('div');
+          card.id = optId;
+          card.dataset.letter = letter;
+          card.dataset.index = String(idx);
+
+          if (multi) {
+            card.setAttribute('role', 'checkbox');
+            card.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+            card.setAttribute('tabindex', '0');
+          } else {
+            card.setAttribute('role', 'radio');
+            card.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+            card.setAttribute('tabindex', letter === activeRadioLetter ? '0' : '-1');
+          }
+
+          card.setAttribute('aria-label', `Option ${letter}: ${optText}${postStatusLabel}`);
+
+          card.className = 'option-card w-full rounded-xl border-2 p-4 flex items-start justify-between gap-3 cursor-pointer select-none';
+          if (checked) {
+            if (correctSet.has(letter)) {
+              card.classList.add('bg-emerald-50/90', 'border-emerald-500', 'text-slate-900');
+            } else if (isSelected) {
+              card.classList.add('bg-rose-50/90', 'border-rose-500', 'text-slate-900');
+            } else {
+              card.classList.add('bg-white', 'border-slate-200', 'text-slate-700');
+            }
+          } else if (isSelected) {
+            card.classList.add('bg-indigo-50', 'border-indigo-600', 'text-slate-900', 'shadow-xs');
+          } else {
+            card.classList.add('bg-white', 'border-slate-200', 'hover:border-indigo-300', 'hover:bg-slate-50', 'text-slate-800');
+          }
+
+          const leftGroup = document.createElement('div');
+          leftGroup.className = 'flex items-start gap-3.5 min-w-0';
+
+          const indicator = document.createElement('span');
+          indicator.setAttribute('aria-hidden', 'true');
+          if (multi) {
+            indicator.className = `w-6 h-6 mt-0.5 rounded-md border-2 flex items-center justify-center shrink-0 text-xs font-bold transition ${
+              isSelected
+                ? 'bg-indigo-600 border-indigo-600 text-white'
+                : 'bg-white border-slate-400 text-transparent'
+            }`;
+            indicator.innerHTML = '<i class="fa-solid fa-check"></i>';
+          } else {
+            indicator.className = `w-6 h-6 mt-0.5 rounded-full border-2 flex items-center justify-center shrink-0 transition ${
+              isSelected
+                ? 'border-indigo-600 bg-indigo-600'
+                : 'border-slate-400 bg-white'
+            }`;
+            indicator.innerHTML = isSelected ? '<span class="w-2.5 h-2.5 rounded-full bg-white"></span>' : '';
+          }
+
+          const textWrap = document.createElement('div');
+          textWrap.className = 'projector-option-text text-base leading-relaxed';
+          textWrap.innerHTML = `<span class="font-bold text-indigo-950 mr-1.5">Option ${letter}:</span><span>${escapeHtml(optText)}</span>`;
+
+          leftGroup.appendChild(indicator);
+          leftGroup.appendChild(textWrap);
+
+          card.appendChild(leftGroup);
+
+          if (postStatusBadge) {
+            const badgeHolder = document.createElement('div');
+            badgeHolder.className = 'shrink-0';
+            badgeHolder.innerHTML = postStatusBadge;
+            card.appendChild(badgeHolder);
+          }
+
+          card.addEventListener('click', () => {
+            if (multi) {
+              toggleOptionSelection(letter);
+            } else {
+              selectSingleOption(letter);
+            }
+          });
+
+          container.appendChild(card);
+        });
+
+        const prevBtn = document.getElementById('prev-btn');
+        prevBtn.disabled = state.currentIndex === 0;
+
+        const nextBtnLabel = document.getElementById('next-btn-label');
+        if (state.currentIndex >= state.questions.length - 1) {
+          nextBtnLabel.textContent = 'Finish & Summary (Alt+N)';
+        } else {
+          nextBtnLabel.textContent = 'Next Question (Alt+N)';
+        }
+      }
+
+      function renderFeedbackCard() {
+        const q = getCurrentQuestion();
+        const feedbackCard = document.getElementById('feedback-card');
+        if (!q) {
+          feedbackCard.classList.add('hidden');
+          return;
+        }
+
+        const checked = getCheckedForQuestion(q.id);
+        if (!checked) {
+          feedbackCard.classList.add('hidden');
+          return;
+        }
+
+        feedbackCard.classList.remove('hidden');
+        feedbackCard.className = 'projector-explanation-text rounded-2xl border-2 p-5 sm:p-8 shadow-sm space-y-4 transition-colors';
+
+        const iconBadge = document.getElementById('feedback-icon-badge');
+        const icon = document.getElementById('feedback-icon');
+        const tag = document.getElementById('feedback-status-tag');
+        const heading = document.getElementById('feedback-heading');
+        const correctSummary = document.getElementById('feedback-correct-summary');
+        const body = document.getElementById('feedback-explanation-body');
+
+        const correctFormatted = checked.correctAnswers
+          .map((l) => `Option ${l} (${q.options[l] || ''})`)
+          .join('; ');
+
+        if (checked.isCorrect) {
+          feedbackCard.classList.add('bg-emerald-50/70', 'border-emerald-300');
+          iconBadge.className = 'w-11 h-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-xl shrink-0 mt-0.5';
+          icon.className = 'fa-solid fa-circle-check';
+          tag.className = 'text-xs font-bold uppercase tracking-wider text-emerald-800';
+          tag.textContent = 'Answer Verified — Correct';
+          heading.textContent = 'Correct!';
+          correctSummary.className = 'text-sm font-semibold text-emerald-900 mt-1';
+          correctSummary.textContent = `Correct Answer: ${correctFormatted}`;
+        } else {
+          feedbackCard.classList.add('bg-rose-50/70', 'border-rose-300');
+          iconBadge.className = 'w-11 h-11 rounded-xl bg-rose-600 text-white flex items-center justify-center text-xl shrink-0 mt-0.5';
+          icon.className = 'fa-solid fa-circle-xmark';
+          tag.className = 'text-xs font-bold uppercase tracking-wider text-rose-800';
+          tag.textContent = 'Answer Verified — Incorrect';
+          heading.textContent = 'Incorrect';
+          correctSummary.className = 'text-sm font-semibold text-rose-950 mt-1';
+          correctSummary.textContent = `Correct Answer: ${correctFormatted}`;
+        }
+
+        const paragraphs = getExplanationParagraphs(q.explanation);
+        body.innerHTML = '';
+        paragraphs.forEach((pText) => {
+          const p = document.createElement('p');
+          p.className = 'projector-explanation-text text-slate-800 leading-relaxed';
+          p.textContent = pText;
+          body.appendChild(p);
+        });
+      }
+
+      function renderNavigator() {
+        const navContainer = document.getElementById('question-nav-buttons');
+        navContainer.innerHTML = '';
+
+        state.questions.forEach((q, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const isCurrent = !state.summaryVisible && idx === state.currentIndex;
+          const chk = state.checked[q.id];
+          const sel = state.selections[q.id];
+          const hasSelection = Array.isArray(sel) && sel.length > 0;
+
+          let statusText = 'Unanswered';
+          btn.className = 'h-9 rounded-lg text-xs font-bold border transition cursor-pointer flex items-center justify-center';
+
+          if (isCurrent) {
+            btn.classList.add('bg-indigo-600', 'text-white', 'border-indigo-700', 'ring-2', 'ring-indigo-300');
+            btn.setAttribute('aria-current', 'step');
+            statusText = 'Current';
+          } else if (chk) {
+            if (chk.isCorrect) {
+              btn.classList.add('bg-emerald-100', 'text-emerald-900', 'border-emerald-400', 'hover:bg-emerald-200');
+              statusText = 'Correct';
+            } else {
+              btn.classList.add('bg-rose-100', 'text-rose-900', 'border-rose-400', 'hover:bg-rose-200');
+              statusText = 'Incorrect';
+            }
+          } else if (hasSelection) {
+            btn.classList.add('bg-amber-100', 'text-amber-950', 'border-amber-400', 'hover:bg-amber-200');
+            statusText = 'Answered, not yet checked';
+          } else {
+            btn.classList.add('bg-slate-50', 'text-slate-700', 'border-slate-200', 'hover:bg-slate-100');
+          }
+
+          btn.textContent = String(idx + 1);
+          btn.setAttribute('aria-label', `Go to Question ${idx + 1} (${statusText})`);
+
+          btn.addEventListener('click', () => {
+            goToQuestion(idx);
+          });
+
+          navContainer.appendChild(btn);
+        });
+      }
+
+      function renderSummaryCard() {
+        const total = state.questions.length;
+        const checkedList = Object.values(state.checked);
+        const checkedCount = checkedList.length;
+        const correctCount = checkedList.filter((c) => c && c.isCorrect).length;
+        const pct = checkedCount > 0 ? Math.round((correctCount / checkedCount) * 100) : 0;
+
+        let missedCount = 0;
+        state.questions.forEach((q) => {
+          const chk = state.checked[q.id];
+          if (chk && !chk.isCorrect) missedCount += 1;
+        });
+
+        document.getElementById('summary-subtitle').textContent =
+          `You have checked ${checkedCount} of ${total} questions in CompTIA Core 1 Module 7 (35 Questions).`;
+        document.getElementById('summary-score-value').textContent = `${correctCount} / ${checkedCount}`;
+        document.getElementById('summary-accuracy-value').textContent = `${pct}% accuracy on checked items`;
+        document.getElementById('summary-checked-value').textContent = `${checkedCount} of ${total}`;
+        document.getElementById('summary-remaining-value').textContent = `${Math.max(0, total - checkedCount)} unchecked`;
+        document.getElementById('summary-missed-count').textContent = String(missedCount);
+
+        const listEl = document.getElementById('summary-question-list');
+        listEl.innerHTML = '';
+
+        state.questions.forEach((q, idx) => {
+          const chk = state.checked[q.id];
+          const itemBtn = document.createElement('button');
+          itemBtn.type = 'button';
+          itemBtn.className = 'w-full text-left rounded-xl border p-3.5 transition flex items-start justify-between gap-3 cursor-pointer hover:shadow-xs';
+
+          let badgeHtml = '<span class="text-xs font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 shrink-0">Unchecked</span>';
+          if (chk) {
+            if (chk.isCorrect) {
+              itemBtn.classList.add('bg-emerald-50/70', 'border-emerald-300');
+              badgeHtml = '<span class="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 shrink-0">Correct</span>';
+            } else {
+              itemBtn.classList.add('bg-rose-50/70', 'border-rose-300');
+              badgeHtml = '<span class="text-xs font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 shrink-0">Incorrect</span>';
+            }
+          } else {
+            itemBtn.classList.add('bg-white', 'border-slate-200');
+          }
+
+          itemBtn.innerHTML = `
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-slate-500">Question ${idx + 1}</div>
+              <div class="text-sm font-semibold text-slate-900 line-clamp-2 mt-0.5">${escapeHtml(q.question)}</div>
+            </div>
+            ${badgeHtml}
+          `;
+
+          itemBtn.addEventListener('click', () => {
+            goToQuestion(idx);
+          });
+
+          listEl.appendChild(itemBtn);
+        });
+      }
+
+      // =========================================================================
+      // Selection, Checking & Navigation Actions
+      // =========================================================================
+      function selectSingleOption(letter) {
+        const q = getCurrentQuestion();
+        if (!q) return;
+        const keys = getOptionKeys(q);
+        if (!keys.includes(letter)) return;
+
+        if (state.checked[q.id]) {
+          delete state.checked[q.id];
+        }
+
+        state.selections[q.id] = [letter];
+        saveState();
+        renderAll();
+
+        const card = document.getElementById(`option-${q.id}-${letter}`);
+        announceToScreenReader(
+          `Selected Option ${letter}: ${q.options[letter]}`,
+          'polite',
+          card || null
+        );
+      }
+
+      function toggleOptionSelection(letter) {
+        const q = getCurrentQuestion();
+        if (!q) return;
+        const keys = getOptionKeys(q);
+        if (!keys.includes(letter)) return;
+
+        if (state.checked[q.id]) {
+          delete state.checked[q.id];
+        }
+
+        const currentSel = getSelectedForQuestion(q.id);
+        const exists = currentSel.includes(letter);
+        const nextSel = exists
+          ? currentSel.filter((item) => item !== letter)
+          : keys.filter((k) => currentSel.includes(k) || k === letter);
+
+        state.selections[q.id] = nextSel;
+        saveState();
+        renderAll();
+
+        const stateWord = exists ? 'unchecked' : 'checked';
+        const card = document.getElementById(`option-${q.id}-${letter}`);
+        announceToScreenReader(
+          `Option ${letter} ${stateWord}. ${nextSel.length} selected.`,
+          'polite',
+          card || null
+        );
+      }
+
+      function clearCurrentSelection() {
+        const q = getCurrentQuestion();
+        if (!q) return;
+        delete state.selections[q.id];
+        delete state.checked[q.id];
+        saveState();
+        renderAll();
+        announceToScreenReader('Selection cleared for current question.', 'polite', document.getElementById('question-region'));
+      }
+
+      function checkCurrentAnswer() {
+        const q = getCurrentQuestion();
+        if (!q) return null;
+
+        const selected = getSelectedForQuestion(q.id);
+        if (selected.length === 0) {
+          const msg = 'Please select at least one option before checking your answer.';
+          showBanner(msg, 'warning');
+          announceToScreenReader(msg, 'assertive', document.getElementById('question-region'));
+          return null;
+        }
+
+        hideBanner();
+        const correctAnswers = normalizeCorrectAnswers(q.correct);
+        const isCorrect =
+          selected.length === correctAnswers.length &&
+          correctAnswers.every((ans) => selected.includes(ans)) &&
+          selected.every((ans) => correctAnswers.includes(ans));
+
+        const checkResult = {
+          isCorrect,
+          correctAnswers
+        };
+
+        state.checked[q.id] = checkResult;
+        saveState();
+        renderAll();
+
+        const feedbackCard = document.getElementById('feedback-card');
+        const speechText = buildFeedbackSpeechText(q, checkResult);
+        announceToScreenReader(speechText, 'assertive', feedbackCard);
+        return checkResult;
+      }
+
+      function goToQuestion(index) {
+        if (state.questions.length === 0) return;
+        const clamped = Math.min(Math.max(0, index), state.questions.length - 1);
+        state.currentIndex = clamped;
+        state.summaryVisible = false;
+        saveState();
+        renderAll();
+
+        const q = getCurrentQuestion();
+        const questionRegion = document.getElementById('question-region');
+        announceToScreenReader(
+          buildQuestionSpeechText(q, clamped, state.questions.length),
+          'assertive',
+          questionRegion
+        );
+      }
+
+      function goToNextQuestion() {
+        if (state.currentIndex < state.questions.length - 1) {
+          goToQuestion(state.currentIndex + 1);
+        } else {
+          openSummary();
+        }
+      }
+
+      function goToPreviousQuestion() {
+        if (state.currentIndex > 0) {
+          goToQuestion(state.currentIndex - 1);
+        }
+      }
+
+      function openSummary() {
+        state.summaryVisible = true;
+        saveState();
+        renderAll();
+
+        const total = state.questions.length;
+        const checkedList = Object.values(state.checked);
+        const checkedCount = checkedList.length;
+        const correctCount = checkedList.filter((c) => c && c.isCorrect).length;
+        const pct = checkedCount > 0 ? Math.round((correctCount / checkedCount) * 100) : 0;
+
+        announceToScreenReader(
+          `Quiz summary displayed. Score: ${correctCount} out of ${checkedCount} checked (${pct} percent), across ${total} total questions.`,
+          'assertive',
+          document.getElementById('summary-card')
+        );
+      }
+
+      function resetAttempt() {
+        state.selections = {};
+        state.checked = {};
+        state.currentIndex = 0;
+        state.summaryVisible = false;
+        saveState();
+        renderAll();
+        showBanner('Attempt reset. All selections and check results have been cleared.', 'info');
+        const q = getCurrentQuestion();
+        if (q) {
+          announceToScreenReader(
+            `Attempt reset. ${buildQuestionSpeechText(q, 0, state.questions.length)}`,
+            'assertive',
+            document.getElementById('question-region')
+          );
+        }
+      }
+
+      function toggleProjectorMode() {
+        state.projectorMode = !state.projectorMode;
+        saveState();
+        renderAll();
+        const modeName = state.projectorMode ? 'Large projector size' : 'Standard size';
+        announceToScreenReader(`Display font size set to ${modeName}.`, 'polite');
+      }
+
+      // =========================================================================
+      // Keyboard Shortcuts Handling
+      // =========================================================================
+      function isModalOpen() {
+        return !document.getElementById('manage-modal').classList.contains('hidden');
+      }
+
+      function isEditableTarget(el) {
+        if (!el) return false;
+        const tag = el.tagName ? el.tagName.toLowerCase() : '';
+        return tag === 'input' || tag === 'textarea' || tag === 'select' || el.isContentEditable;
+      }
+
+      function handleGlobalKeyDown(event) {
+        if (isModalOpen()) {
+          if (event.key === 'Escape') {
+            event.preventDefault();
+            closeManageModal();
+          } else if (event.key === 'Tab') {
+            trapModalFocus(event);
+          }
+          return;
+        }
+
+        if (isEditableTarget(event.target)) {
+          return;
+        }
+
+        const key = event.key;
+        const lowerKey = key.toLowerCase();
+
+        // Alt shortcuts
+        if (event.altKey && !event.ctrlKey && !event.metaKey) {
+          if (lowerKey === 'n') {
+            event.preventDefault();
+            goToNextQuestion();
+            return;
+          }
+          if (lowerKey === 'p') {
+            event.preventDefault();
+            goToPreviousQuestion();
+            return;
+          }
+          if (lowerKey === 'q') {
+            event.preventDefault();
+            readCurrentQuestion();
+            return;
+          }
+          if (lowerKey === 'e') {
+            event.preventDefault();
+            readCurrentExplanation();
+            return;
+          }
+          if (lowerKey === 's') {
+            event.preventDefault();
+            announceToScreenReader(buildScoreSpeechText(), 'assertive');
+            return;
+          }
+        }
+
+        if (event.altKey || event.ctrlKey || event.metaKey) {
+          return;
+        }
+
+        const q = getCurrentQuestion();
+        if (!q || state.summaryVisible) {
+          return;
+        }
+
+        const keys = getOptionKeys(q);
+        const multi = isMultiSelect(q);
+
+        // Option selection shortcuts: A-G or 1-7
+        const letterMap = { a: 'A', b: 'B', c: 'C', d: 'D', e: 'E', f: 'F', g: 'G' };
+        const digitMap = { '1': 'A', '2': 'B', '3': 'C', '4': 'D', '5': 'E', '6': 'F', '7': 'G' };
+        const mappedLetter = letterMap[lowerKey] || digitMap[key] || null;
+
+        if (mappedLetter && keys.includes(mappedLetter)) {
+          event.preventDefault();
+          if (multi) {
+            toggleOptionSelection(mappedLetter);
+          } else {
+            selectSingleOption(mappedLetter);
+          }
+          return;
+        }
+
+        // Arrow keys across options
+        if (
+          key === 'ArrowDown' ||
+          key === 'ArrowRight' ||
+          key === 'ArrowUp' ||
+          key === 'ArrowLeft'
+        ) {
+          const forward = key === 'ArrowDown' || key === 'ArrowRight';
+          const activeEl = document.activeElement;
+          let currentIdx = -1;
+
+          if (activeEl && activeEl.dataset && activeEl.dataset.index !== undefined) {
+            currentIdx = parseInt(activeEl.dataset.index, 10);
+          } else {
+            const sel = getSelectedForQuestion(q.id);
+            if (sel.length > 0) {
+              currentIdx = keys.indexOf(sel[0]);
+            }
+          }
+
+          if (currentIdx === -1) {
+            currentIdx = forward ? -1 : 0;
+          }
+
+          const nextIdx = (currentIdx + (forward ? 1 : -1) + keys.length) % keys.length;
+          const nextLetter = keys[nextIdx];
+
+          event.preventDefault();
+          if (!multi) {
+            selectSingleOption(nextLetter);
+          } else {
+            const targetCard = document.getElementById(`option-${q.id}-${nextLetter}`);
+            if (targetCard) {
+              targetCard.focus();
+              const isChk = targetCard.getAttribute('aria-checked') === 'true';
+              announceToScreenReader(
+                `Option ${nextLetter}: ${q.options[nextLetter]}. ${isChk ? 'Checked' : 'Not checked'}.`,
+                'polite'
+              );
+            }
+          }
+          return;
+        }
+
+        // Space to toggle checkboxes on multi-select questions
+        if (key === ' ' || event.code === 'Space') {
+          if (multi) {
+            const activeEl = document.activeElement;
+            if (activeEl && activeEl.dataset && activeEl.dataset.letter) {
+              event.preventDefault();
+              toggleOptionSelection(activeEl.dataset.letter);
+              return;
+            }
+          }
+        }
+
+        // Re-read question (R)
+        if (lowerKey === 'r') {
+          event.preventDefault();
+          readCurrentQuestion();
+          return;
+        }
+
+        // Re-read explanation (E) when question has 4 or fewer options
+        if (lowerKey === 'e' && keys.length <= 4) {
+          event.preventDefault();
+          readCurrentExplanation();
+          return;
+        }
+
+        // Enter: Check answer when unchecked, or advance to next question / summary when already checked
+        if (key === 'Enter') {
+          const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
+          if (activeTag === 'button') {
+            return;
+          }
+
+          event.preventDefault();
+          const alreadyChecked = Boolean(getCheckedForQuestion(q.id));
+          if (!alreadyChecked) {
+            checkCurrentAnswer();
+          } else {
+            goToNextQuestion();
+          }
+        }
+      }
+
+      function readCurrentQuestion() {
+        const q = getCurrentQuestion();
+        if (!q) return;
+        announceToScreenReader(
+          buildQuestionSpeechText(q, state.currentIndex, state.questions.length),
+          'assertive',
+          document.getElementById('question-region')
+        );
+      }
+
+      function readCurrentExplanation() {
+        const q = getCurrentQuestion();
+        if (!q) return;
+        const checked = getCheckedForQuestion(q.id);
+        if (!checked) {
+          announceToScreenReader('Please check your answer first to view and hear the explanation.', 'assertive');
+          return;
+        }
+        announceToScreenReader(
+          buildFeedbackSpeechText(q, checked),
+          'assertive',
+          document.getElementById('feedback-card')
+        );
+      }
+
+      // =========================================================================
+      // Manage / Import Modal Logic & Focus Trap
+      // =========================================================================
+      function openManageModal() {
+        lastFocusedBeforeModal = document.activeElement;
+        const modal = document.getElementById('manage-modal');
+        modal.classList.remove('hidden');
+        document.getElementById('inline-reset-confirm').classList.add('hidden');
+        document.getElementById('modal-feedback').classList.add('hidden');
+        switchModalTab('tab-bulk-import');
+        renderModalQuestionList();
+
+        setTimeout(() => {
+          const closeBtn = document.getElementById('close-manage-modal-btn');
+          closeBtn.focus();
+        }, 10);
+      }
+
+      function closeManageModal() {
+        const modal = document.getElementById('manage-modal');
+        modal.classList.add('hidden');
+        document.getElementById('inline-reset-confirm').classList.add('hidden');
+        if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === 'function') {
+          lastFocusedBeforeModal.focus();
+          lastFocusedBeforeModal = null;
+        }
+      }
+
+      function trapModalFocus(event) {
+        const panel = document.getElementById('manage-modal-panel');
+        const focusable = panel.querySelectorAll(
+          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusable.length === 0) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (event.shiftKey) {
+          if (document.activeElement === first || !panel.contains(document.activeElement)) {
+            event.preventDefault();
+            last.focus();
+          }
+        } else {
+          if (document.activeElement === last || !panel.contains(document.activeElement)) {
+            event.preventDefault();
+            first.focus();
+          }
+        }
+      }
+
+      function switchModalTab(activeTabId) {
+        const tabs = [
+          { tabId: 'tab-bulk-import', panelId: 'panel-bulk-import' },
+          { tabId: 'tab-add-single', panelId: 'panel-add-single' },
+          { tabId: 'tab-question-list', panelId: 'panel-question-list' }
+        ];
+
+        tabs.forEach(({ tabId, panelId }) => {
+          const tabEl = document.getElementById(tabId);
+          const panelEl = document.getElementById(panelId);
+          const isSelected = tabId === activeTabId;
+
+          tabEl.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+          if (isSelected) {
+            tabEl.className = 'modal-tab px-4 py-2.5 text-sm font-semibold rounded-t-xl border-b-2 border-indigo-600 text-indigo-700 bg-indigo-50/50 cursor-pointer';
+            panelEl.classList.remove('hidden');
+          } else {
+            tabEl.className = 'modal-tab px-4 py-2.5 text-sm font-semibold rounded-t-xl border-b-2 border-transparent text-slate-600 hover:text-slate-900 cursor-pointer';
+            panelEl.classList.add('hidden');
+          }
+        });
+
+        if (activeTabId === 'tab-question-list') {
+          renderModalQuestionList();
+        }
+      }
+
+      function showModalFeedback(message, isError = false) {
+        const fb = document.getElementById('modal-feedback');
+        fb.className = 'mx-6 mt-4 rounded-xl px-4 py-2.5 text-sm font-medium border';
+        if (isError) {
+          fb.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-900');
+        } else {
+          fb.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-900');
+        }
+        fb.textContent = message;
+        fb.classList.remove('hidden');
+        announceToScreenReader(message, 'assertive');
+      }
+
+      function getFormatTemplateString() {
+        return JSON.stringify(
+          [
+            {
+              question: 'Which protocol is used for secure remote GUI connections on TCP port 3389?',
+              options: {
+                A: 'LDAP',
+                B: 'SSH',
+                C: 'Telnet',
+                D: 'RDP'
+              },
+              correct: 'D',
+              explanation: 'Remote Desktop Protocol (RDP) operates remote graphical user interface connections on TCP port 3389.\n\nSSH provides secure shell access typically on TCP port 22.'
+            }
+          ],
+          null,
+          2
+        );
+      }
+
+      function parseBulkInput(rawText) {
+        const trimmed = String(rawText || '').trim();
+        if (!trimmed) {
+          throw new Error('Please paste JSON or --- separated question blocks first.');
+        }
+
+        if (trimmed.startsWith('[') || trimmed.startsWith('{')) {
+          const parsed = JSON.parse(trimmed);
+          const arr = Array.isArray(parsed) ? parsed : [parsed];
+          const valid = arr
+            .map((item, idx) => sanitizeQuestion(item, Date.now() + idx))
+            .filter(Boolean);
+          if (valid.length === 0) {
+            throw new Error('JSON parsed, but no valid questions with options and correct answers were found.');
+          }
+          return valid;
+        }
+
+        const blocks = trimmed
+          .split(/\n\s*---\s*\n|^---\s*$/m)
+          .map((b) => b.trim())
+          .filter(Boolean);
+
+        const parsedQuestions = [];
+        blocks.forEach((block, bIdx) => {
+          const lines = block.split('\n').map((l) => l.trim()).filter(Boolean);
+          let questionText = '';
+          const options = {};
+          let correctRaw = '';
+          const explanationLines = [];
+          let inExplanation = false;
+
+          for (const line of lines) {
+            const qMatch = line.match(/^(?:Question|Q)\s*[:\-]\s*(.+)$/i);
+            const optMatch = line.match(/^(?:Option\s+)?([A-G])\s*[:\)\.]\s*(.+)$/i);
+            const corrMatch = line.match(/^(?:Correct|Answer|Ans)\s*[:\-]\s*(.+)$/i);
+            const expMatch = line.match(/^(?:Explanation|Exp)\s*[:\-]\s*(.*)$/i);
+
+            if (qMatch) {
+              questionText = qMatch[1].trim();
+              inExplanation = false;
+            } else if (optMatch) {
+              options[optMatch[1].toUpperCase()] = optMatch[2].trim();
+              inExplanation = false;
+            } else if (corrMatch) {
+              correctRaw = corrMatch[1].trim();
+              inExplanation = false;
+            } else if (expMatch) {
+              if (expMatch[1].trim()) {
+                explanationLines.push(expMatch[1].trim());
+              }
+              inExplanation = true;
+            } else if (inExplanation) {
+              explanationLines.push(line);
+            } else if (!questionText) {
+              questionText = line;
+            }
+          }
+
+          const candidate = sanitizeQuestion(
+            {
+              id: Date.now() + bIdx,
+              question: questionText,
+              options,
+              correct: correctRaw,
+              explanation: explanationLines.join('\n\n')
+            },
+            Date.now() + bIdx
+          );
+
+          if (candidate) {
+            parsedQuestions.push(candidate);
+          }
+        });
+
+        if (parsedQuestions.length === 0) {
+          throw new Error('Could not parse any valid question blocks. Check formatting or use Load Format Template.');
+        }
+
+        return parsedQuestions;
+      }
+
+      function applyBulkImport(mode) {
+        const textarea = document.getElementById('bulk-import-textarea');
+        try {
+          const imported = parseBulkInput(textarea.value);
+          if (mode === 'replace') {
+            state.questions = imported;
+            state.selections = {};
+            state.checked = {};
+            state.currentIndex = 0;
+            state.summaryVisible = false;
+          } else {
+            state.questions = state.questions.concat(imported);
+          }
+          saveState();
+          renderAll();
+          renderModalQuestionList();
+          showModalFeedback(
+            `${mode === 'replace' ? 'Replaced question bank with' : 'Appended'} ${imported.length} question(s). Total: ${state.questions.length}.`,
+            false
+          );
+        } catch (err) {
+          showModalFeedback(err.message || 'Invalid import format.', true);
+        }
+      }
+
+      function handleSingleQuestionSubmit(event) {
+        event.preventDefault();
+        const qText = document.getElementById('single-question-text').value.trim();
+        const optA = document.getElementById('opt-a').value.trim();
+        const optB = document.getElementById('opt-b').value.trim();
+        const optC = document.getElementById('opt-c').value.trim();
+        const optD = document.getElementById('opt-d').value.trim();
+        const optE = document.getElementById('opt-e').value.trim();
+        const optF = document.getElementById('opt-f').value.trim();
+        const optG = document.getElementById('opt-g').value.trim();
+        const correctRaw = document.getElementById('single-correct-answer').value.trim();
+        const explanationRaw = document.getElementById('single-explanation').value.trim();
+
+        const options = { A: optA, B: optB, C: optC, D: optD };
+        if (optE) options.E = optE;
+        if (optF) options.F = optF;
+        if (optG) options.G = optG;
+
+        const newQ = sanitizeQuestion(
+          {
+            id: Date.now(),
+            question: qText,
+            options,
+            correct: correctRaw,
+            explanation: explanationRaw
+          },
+          Date.now()
+        );
+
+        if (!newQ) {
+          showModalFeedback(
+            'Please provide a valid question, options, and at least one matching correct answer letter (A–G).',
+            true
+          );
+          return;
+        }
+
+        state.questions.push(newQ);
+        saveState();
+        renderAll();
+        renderModalQuestionList();
+        document.getElementById('single-question-form').reset();
+        showModalFeedback(`Added new question #${state.questions.length}.`, false);
+      }
+
+      function renderModalQuestionList() {
+        document.getElementById('modal-question-count').textContent = String(state.questions.length);
+        const listEl = document.getElementById('modal-questions-list');
+        listEl.innerHTML = '';
+
+        state.questions.forEach((q, idx) => {
+          const row = document.createElement('div');
+          row.className = 'p-3.5 bg-white hover:bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+
+          const correctDisplay = normalizeCorrectAnswers(q.correct).join(', ');
+          const info = document.createElement('div');
+          info.className = 'min-w-0';
+          info.innerHTML = `
+            <div class="text-xs font-bold text-indigo-700">Q${idx + 1} &bull; Answer: ${escapeHtml(correctDisplay)}</div>
+            <div class="text-sm font-medium text-slate-900 truncate mt-0.5">${escapeHtml(q.question)}</div>
+          `;
+
+          const actions = document.createElement('div');
+          actions.className = 'flex items-center gap-2 shrink-0';
+
+          const viewBtn = document.createElement('button');
+          viewBtn.type = 'button';
+          viewBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 cursor-pointer';
+          viewBtn.textContent = 'View';
+          viewBtn.setAttribute('aria-label', `View Question ${idx + 1}`);
+          viewBtn.addEventListener('click', () => inspectQuestion(idx));
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 cursor-pointer';
+          delBtn.textContent = 'Delete';
+          delBtn.setAttribute('aria-label', `Delete Question ${idx + 1}`);
+          delBtn.addEventListener('click', () => deleteQuestionAt(idx));
+
+          actions.appendChild(viewBtn);
+          actions.appendChild(delBtn);
+
+          row.appendChild(info);
+          row.appendChild(actions);
+          listEl.appendChild(row);
+        });
+      }
+
+      function inspectQuestion(idx) {
+        const q = state.questions[idx];
+        if (!q) return;
+
+        const box = document.getElementById('question-inspector-box');
+        box.classList.remove('hidden');
+        document.getElementById('inspector-title').textContent = `Question ${idx + 1} Preview`;
+        document.getElementById('inspector-question-text').textContent = q.question;
+
+        const optList = document.getElementById('inspector-options-list');
+        optList.innerHTML = '';
+        getOptionKeys(q).forEach((letter) => {
+          const li = document.createElement('li');
+          li.textContent = `Option ${letter}: ${q.options[letter]}`;
+          optList.appendChild(li);
+        });
+
+        document.getElementById('inspector-correct-label').textContent =
+          `Correct Answer(s): ${normalizeCorrectAnswers(q.correct).join(', ')}`;
+
+        const expContainer = document.getElementById('inspector-explanation-paragraphs');
+        expContainer.innerHTML = '';
+        getExplanationParagraphs(q.explanation).forEach((pText) => {
+          const p = document.createElement('p');
+          p.textContent = pText;
+          expContainer.appendChild(p);
+        });
+      }
+
+      function deleteQuestionAt(idx) {
+        const target = state.questions[idx];
+        if (!target) return;
+
+        delete state.selections[target.id];
+        delete state.checked[target.id];
+        state.questions.splice(idx, 1);
+
+        if (state.currentIndex >= state.questions.length) {
+          state.currentIndex = Math.max(0, state.questions.length - 1);
+        }
+
+        document.getElementById('question-inspector-box').classList.add('hidden');
+        saveState();
+        renderAll();
+        renderModalQuestionList();
+        showModalFeedback(`Deleted Question ${idx + 1}. ${state.questions.length} remaining.`, false);
+      }
+
+      function exportBackupJson() {
+        const payload = JSON.stringify(state.questions, null, 2);
+        const blob = new Blob([payload], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'classpulse-comptia-m7-35q-backup.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showModalFeedback(`Exported ${state.questions.length} questions as JSON backup.`, false);
+      }
+
+      function resetToDefault35Questions() {
+        state = {
+          questions: cloneDefaultQuestions(),
+          currentIndex: 0,
+          selections: {},
+          checked: {},
+          projectorMode: state.projectorMode,
+          summaryVisible: false
+        };
+        saveState();
+        document.getElementById('inline-reset-confirm').classList.add('hidden');
+        document.getElementById('question-inspector-box').classList.add('hidden');
+        renderAll();
+        renderModalQuestionList();
+        showModalFeedback('Restored all 35 CompTIA Core 1 Module 7 questions.', false);
+      }
+
+      // =========================================================================
+      // Utility Escaping
+      // =========================================================================
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // =========================================================================
+      // Event Listeners Registration
+      // =========================================================================
+      function bindEvents() {
+        document.addEventListener('keydown', handleGlobalKeyDown);
+
+        document.getElementById('projector-toggle-btn').addEventListener('click', toggleProjectorMode);
+        document.getElementById('dismiss-banner-btn').addEventListener('click', hideBanner);
+
+        document.getElementById('read-question-btn').addEventListener('click', readCurrentQuestion);
+        document.getElementById('read-explanation-btn').addEventListener('click', readCurrentExplanation);
+
+        document.getElementById('prev-btn').addEventListener('click', goToPreviousQuestion);
+        document.getElementById('clear-selection-btn').addEventListener('click', clearCurrentSelection);
+        document.getElementById('check-answer-btn').addEventListener('click', () => {
+          checkCurrentAnswer();
+        });
+        document.getElementById('next-btn').addEventListener('click', goToNextQuestion);
+
+        document.getElementById('review-first-btn').addEventListener('click', () => {
+          goToQuestion(0);
+        });
+        document.getElementById('reset-progress-btn').addEventListener('click', resetAttempt);
+
+        // Modal controls
+        document.getElementById('open-manage-modal-btn').addEventListener('click', openManageModal);
+        document.getElementById('close-manage-modal-btn').addEventListener('click', closeManageModal);
+        document.getElementById('done-manage-modal-btn').addEventListener('click', closeManageModal);
+
+        document.getElementById('manage-modal').addEventListener('click', (e) => {
+          if (e.target.id === 'manage-modal') {
+            closeManageModal();
+          }
+        });
+
+        document.getElementById('tab-bulk-import').addEventListener('click', () => switchModalTab('tab-bulk-import'));
+        document.getElementById('tab-add-single').addEventListener('click', () => switchModalTab('tab-add-single'));
+        document.getElementById('tab-question-list').addEventListener('click', () => switchModalTab('tab-question-list'));
+
+        document.getElementById('load-template-btn').addEventListener('click', () => {
+          document.getElementById('bulk-import-textarea').value = getFormatTemplateString();
+          showModalFeedback('Loaded JSON format template into bulk import editor.', false);
+        });
+
+        document.getElementById('bulk-file-input').addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            document.getElementById('bulk-import-textarea').value = String(ev.target.result || '');
+            showModalFeedback(`Loaded file "${file.name}". Choose Append or Replace to import.`, false);
+          };
+          reader.onerror = () => {
+            showModalFeedback('Unable to read the selected file.', true);
+          };
+          reader.readAsText(file);
+          e.target.value = '';
+        });
+
+        document.getElementById('bulk-append-btn').addEventListener('click', () => applyBulkImport('append'));
+        document.getElementById('bulk-replace-btn').addEventListener('click', () => applyBulkImport('replace'));
+
+        document.getElementById('single-question-form').addEventListener('submit', handleSingleQuestionSubmit);
+
+        document.getElementById('export-backup-btn').addEventListener('click', exportBackupJson);
+        document.getElementById('request-reset-sample-btn').addEventListener('click', () => {
+          document.getElementById('inline-reset-confirm').classList.remove('hidden');
+        });
+        document.getElementById('cancel-reset-sample-btn').addEventListener('click', () => {
+          document.getElementById('inline-reset-confirm').classList.add('hidden');
+        });
+        document.getElementById('confirm-reset-sample-btn').addEventListener('click', resetToDefault35Questions);
+        document.getElementById('close-inspector-btn').addEventListener('click', () => {
+          document.getElementById('question-inspector-box').classList.add('hidden');
+        });
+      }
+
+      // =========================================================================
+      // Initial Boot
+      // =========================================================================
+      saveState();
+      bindEvents();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
